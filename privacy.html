@@ -110,6 +110,13 @@
     (catalog identifiers and times, never names), usage data (what you do in
     the app, as counts and times, never names), and a finished set going to
     your friends, described under Friends.</li>
+  <!-- #2519 (policy version 2026-11-14): a set made from a link -->
+  <li><b>A set you make from a link</b> is kept on your phone like any set:
+    its name (usually the title it has on YouTube or SoundCloud), the link and
+    its songs. Songs that came from a YouTube video's comments leave the set
+    30 days after Catchy read them, unless the link is read again. A song you
+    named yourself stays. A set made from a link is never sent to your friends
+    and has no share page.</li>
   <li><b>Short clips (~20 seconds) for anything that still needs your ear</b> —
     the moments nothing matched, and the songs Catchy named but wasn't sure of.
     They exist so you can listen back and decide during review. They live on
@@ -130,14 +137,23 @@
     the clips above, and the stretches still waiting to be identified when
     you're offline — those go the moment they are, or with the rest when the
     set's window runs out.</li>
+  <!-- #2395 and #2380: the stored address, the welcome email, the transfer clause; the in-app twin of its email sentence is FriendLinkCopy.accountBacks -->
   <li>No password. An account is Sign in with Apple or Google — nothing to fill
-    in, and no email or phone number we ask you for. It is never needed to
-    catch, review, keep your library, or export, and never needed to open a link
-    someone shares with you. It backs your @username, your friends list and
-    your share links — and adding a friend is the one thing that asks for it.
-    A set's or a playlist's page belongs to the account, not to your phone, so
-    it is still yours on a new phone signed in to the same account; the sets
-    and playlists themselves move only when you transfer them.</li>
+    in. The first time you sign in, Catchy stores the email address Apple or
+    Google gives it, once — often an Apple private-relay address, sometimes
+    none — and keeps it until you delete your account. It is never used to
+    find your account or to sign you in. One welcome email goes to that
+    address, from hello@joincatchy.com, and nothing else: no marketing email
+    is sent, and if Catchy ever sends product announcements, each will come
+    with an unsubscribe. An account is never needed to catch, review, keep
+    your library, or export, and never needed to open a link someone shares
+    with you. It backs your @username, your friends list and your share
+    links. Adding a friend asks for it, and so does pasting a link to a set. A set's or
+    a playlist's page belongs to the account, not to your phone, so it is
+    still yours on a new phone signed in to the same account; the sets and
+    playlists themselves are kept on your phone, and a playlist you invite
+    friends to is kept on Catchy's server as well (described under Friends)
+    — they move to a new phone only when you transfer them.</li>
   <li>No third-party analytics SDK, no advertising, no contacts.</li>
   <li>No trail of where you go: the only time Catchy uses your location is
     when you tap Pin the venue, once per set, to save where the set was.
@@ -169,6 +185,68 @@
     Anyone with the link can open it. Revoke the link from the playlist's
     Share, or delete the playlist, and the page goes. Playlist pages belong to
     your Catchy account once you sign in, like set pages.</li>
+  <!-- #2519 (policy version 2026-11-14): its in-app twin is PrivacyPageCopy.scanLine, word for word -->
+  <li><b>If you paste a link to a set:</b> you need to be signed in. Your
+    phone sends the link to Catchy's server under your sign-in. It sends the
+    video's ID or the SoundCloud upload's address, not the rest of what you
+    copied; whether you pasted it on the Catch tab or on one of your sets;
+    whether it asks for the comments or for a listen; and a random number
+    that names the request. When you ask from one of your sets — adding its
+    recording, listening to it or reading it again — it also sends that
+    set's ID on your phone. Nothing else about you. A SoundCloud short link
+    (on.soundcloud.com) is first opened once by your phone, with no cookies,
+    to find the upload it points to. For a YouTube link, Catchy's server
+    reads the video's public description and top comments (with their
+    replies) through YouTube's API with Catchy's own key, looking for a
+    tracklist someone posted. YouTube gets the video's ID and nothing about
+    you. Catchy uses YouTube API Services to read a video's public comments
+    and description; Google's privacy policy is at
+    <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.
+    Catchy keeps only the songs it finds there: each one's title, its artist
+    and the time the comment gave. With those songs it never keeps a
+    comment's words, who wrote it or who pasted the link. Catchy's server
+    asks Apple's catalog for each song's Apple Music ID by its recording code
+    where it has one, and otherwise searches with the song's title and artist
+    as the comment wrote them. Apple gets those codes and words and nothing
+    about you.</li>
+  <!-- #2574 (policy version 2026-11-17): its in-app twin is PrivacyPageCopy.soundCloudLine, word for word -->
+  <li><b>Looking songs up on SoundCloud:</b> when you open a set made from a
+    pasted link, or one of your sets you added its recording to, for a song
+    Apple Music has no exact match for, your phone sends that song's title and
+    artist to Catchy's server under your sign-in, to look it up on SoundCloud.
+    If SoundCloud is off for your account, the server answers no to the first
+    such ask and your phone asks nothing more until you next open the app (if
+    the server cannot answer, it may ask again each time you open such a set);
+    nothing is sent to SoundCloud. If SoundCloud is on for your account,
+    Catchy's server searches SoundCloud with Catchy's own key, and when you
+    tap play on a song it found, your phone sends Catchy's server that song's
+    SoundCloud ID and the server asks SoundCloud where to play it from: from
+    Catchy's server, SoundCloud gets those words or that ID and nothing about
+    you. Either way, the server uses your sign-in only to check your account
+    and whether SoundCloud is on for it, and Catchy keeps none of those words,
+    IDs or answers; its server logs counts, never songs or who asked. When you
+    play one of those songs or see its picture, your phone loads them from the
+    address SoundCloud gives for them, so that server sees your phone's
+    internet address, as with any picture or sound on the web. If you open one
+    on SoundCloud, or tap Search SoundCloud on a song's card to look for its
+    title and artist there yourself, it opens on SoundCloud, under
+    SoundCloud's own privacy terms.</li>
+  <li><b>If you ask Catchy to listen to a set:</b> this happens only when
+    you tap for it. Catchy's server sends the link to ACRCloud, the
+    music-recognition company Catchy pays for this. ACRCloud fetches the
+    public upload itself and sends back the songs it hears and when. ACRCloud
+    gets the link and nothing about you. Neither your phone nor Catchy's
+    server downloads, stores or plays the upload's sound, and none of your own
+    audio is involved. Catchy deletes its copy of the file at ACRCloud once
+    the songs are read, and a daily sweep deletes any file a fault left
+    behind. While the scan runs, the server also reads the link's public
+    title, channel, upload date, views and picture to show on its card: from
+    YouTube's API, or from SoundCloud's public preview service. It deletes
+    them when the scan ends. Your phone loads that picture from the address
+    YouTube or SoundCloud gives for it, so that server sees your phone's
+    internet address, as with any picture on the web. If you open the video
+    from Catchy, it opens on YouTube or SoundCloud, under their own privacy
+    terms.</li>
   <li><b>When someone opens a shared page:</b> Catchy's server counts each
     time the page is loaded — the day, the country, the kind of site the
     link came from, and the kind of device — as totals per page, with the
@@ -206,7 +284,10 @@
     opening it, and the actions you take — starting and ending a set;
     opening, finishing or leaving a review; playing a clip; searching for a
     song by hand; exporting and sharing; opening a set a friend shared;
-    seeing the Pro offer and starting a trial or a purchase. How long those
+    seeing the Pro offer and starting a trial or a purchase; pasting a link
+    to a set and how it went: which platform, where in the app you pasted
+    it, whether it was already in Catchy, how many songs, why it failed,
+    never the link. How long those
     take, whether they worked or failed and with which error, and how you
     answered the microphone, notification and location prompts. Each event
     carries its time, a number for the app session it happened in and, when
@@ -257,8 +338,9 @@
     about that artist reads. For similar songs and tour dates it also asks
     ListenBrainz and Ticketmaster, sending only the song's identifiers and
     the artist's name, never anything about you.</li>
-  <li>Song titles are looked up against Apple's public catalog for artwork and
-    previews.</li>
+  <!-- #2519: since #2500 the phone also asks Apple's public lookup by a song's Apple Music ID -->
+  <li>Song titles, or their Apple Music IDs, are looked up against Apple's
+    public catalog for artwork and previews.</li>
 </ul>
 
 <h2>Friends and your profile — what your friends see</h2>
@@ -278,7 +360,8 @@
     are findable by search unless you turn that off in the app; either way,
     someone finding you only ever sends a request you approve. Your @username,
     and your display name if you add one, are the names we hold — and your
-    Instagram handle if you choose to add that too.</li>
+    Instagram handle if you choose to add that too. We also hold the email
+    address from your first sign-in, described above.</li>
   <li><b>Your profile</b> carries counters (sets, songs, hours, favourites),
     the disc you chose, and your Instagram handle if you added one — visible
     to friends unless you switch your stats off, which also deletes what was
@@ -293,6 +376,17 @@
     are shared.</li>
   <li><b>Adding friends to a set</b> sends each one an invitation, as IDs only;
     accepting places that set in their app. Declining leaves no trace.</li>
+  <!-- #2395 (#2380): the playlist you invite friends to; its in-app twin is PrivacyPageCopy.jointPlaylistLine -->
+  <li><b>A playlist you invite friends to</b> goes up to Catchy's server at
+    the first invite: its name, its note and its songs, each song stored with
+    the account of the person who added it. Everyone on it sees everyone else
+    by @username, and who added each song. If you leave, are removed, or the
+    person who made it ends it, it stops changing and stays on your phone as
+    it stood, without anyone's names. Ending it deletes its songs and members
+    from the server; a record that it ended, with its name and note, stays
+    until the person who made it deletes their account. If you delete your
+    account, you leave every playlist like this and the songs you added stay
+    for the others without your name; one you made ends for everyone.</li>
   <li><b>Reactions and song IDs</b> on a shared set live on the server while it
     is shared: a tap, or the title, artist and link a friend typed. Anyone who can
     open a shared set sees who reacted to it — names, never counts — and your
@@ -303,7 +397,9 @@
     a set you follow can reach you. Storing it does not send you anything by
     itself: you hear when a friend shares a set or invites you to one, when
     someone accepts your friend request, from the sets you follow and your
-    own, and from comments on sets you own, commented on or are tagged in. A
+    own, from comments on sets you own, commented on or are tagged in, and
+    when a set you asked Catchy to listen to is ready. That last push says
+    only “Your set is ready”. A
     push names the friend who
     acted and the set it is about — for example, “@nacho shared Sunset Set”. A
     push about a comment also carries the start of that comment — up to about
@@ -329,7 +425,19 @@
   group small enough to point at one person. A shared page is deleted 400 days after the last
   time you touch it, and every change you make to it restarts that clock. Our
   request logs are deleted after 30 days and our function logs after 14;
-  neither holds your music. Your sign-in token expires after 90 days.
+  neither holds your music. When you paste a link, Catchy keeps a record
+  with your account that you asked for it, held as a code made from the
+  link, with when you asked, where you pasted it, the request's random
+  number and, when you asked from one of your sets, that set's ID. It stays
+  until you delete the set it made, or your account. Catchy
+  also counts your audio scans each month. The songs found for a link are
+  kept apart from any account, so the next person who pastes the same link
+  gets them at once and sees “Already in Catchy”. Nobody sees who pasted it
+  before. Songs a listen found are kept with the link's ID and the upload's
+  title and length for 13 months, and the clock restarts when someone
+  pastes the link again. Songs read from YouTube comments are kept with the
+  video's title and length for 29 days after the read. A link pasted again
+  within a day uses the same read. Your sign-in token expires after 90 days.
   Switching a thing off, unsharing a set, or deleting a set deletes what it
   produced without waiting for any of these.</p>
 
@@ -338,15 +446,19 @@
   <span data-swift="ProfileView.swift::static let deleteAccount = &quot;Delete account&quot;">Delete account</span>
   →
   <span data-swift="PrivacyDataView.swift::Delete my data from Catchy's server">Delete
-  my data from Catchy's server</span> removes your account, your @username,
+  my data from Catchy's server</span> removes your account and the email
+  address stored with it, your @username,
   your profile, your friend connections, your shared pages, your
-  diagnostics and your usage data. It happens in this order: the app clears what it holds about
+  diagnostics, your usage data, the record of each link you pasted and your
+  count of audio scans. It happens in this order: the app clears what it holds about
   the server, the server locks the account so nothing can write under it
   again, then it deletes every row, and your account record last. If a step
-  fails, a sweep finishes the deletion on its own within the hour. Two things
+  fails, a sweep finishes the deletion on its own within the hour. Three things
   survive: the sets, catches and audio on your phone, which are yours and are
-  never touched, and a small record that this account was deleted, which stops
-  an old sign-in from reviving it and expires after 100 days.</p>
+  never touched; the songs Catchy found for links, which carry nobody's name
+  and run out on their own clock; and a small record that this account was
+  deleted, which stops an old sign-in from reviving it and expires after 100
+  days.</p>
 
 <h2>Changes</h2>
 <p>If what the app does with your data changes, this page changes with it.
@@ -356,4 +468,4 @@
 <h2>Questions</h2>
 <p>Email <a href="mailto:privacy@joincatchy.com">privacy@joincatchy.com</a>.</p>
 
-<footer>Catchy · © 2026 Al Tiro LLC · friends &amp; family beta · updated October 2026</footer>
+<footer>Catchy · © 2026 Al Tiro LLC · friends &amp; family beta · updated November 2026</footer>
