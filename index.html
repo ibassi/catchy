@@ -1342,7 +1342,7 @@
         They get the set <em>as it's caught</em>,
         and their copy wears <em>Joined</em>.</li>
       <li data-t="friends.c3"><b>A finished set goes to your friends on its own</b> — the tracklist,
-        the times, and what you called it. Catchy stops and asks the first time it happens, there's a
+        the times, and what you called it. There's a
         switch for it, and any single set can be un-shared from its own ⋯ menu
         (<em>Stop sharing with friends</em>).
         Unshare sticks: it goes from their app, and it stays gone.</li>
@@ -1600,32 +1600,32 @@
           and opening a set someone shares with you needs nothing at all.
           Signing in (Apple or Google) is what backs your friend code, your
           friends list and your share links, so they survive a new phone — and
-          adding a friend asks for it, and so does pasting a link to a set. Signing in picks
+          adding a friend asks for it, and so does pasting a link to a set, except the
+          month's free set from a YouTube link. Signing in picks
           your @username too — the server holds it, it's how friends find
           you, and you can change it later (once every 30 days) — along with a display name if
           you add one, and a profile carrying your counters, the disc you
           chose and your Instagram handle if you added one, all of which you
           can switch off. Once you have friends, a finished set goes to them
-          unless you switch that off — Catchy asks the first time it happens,
-          and any set can be unshared. Your audio never leaves either way.</li>
+          unless you switch that off, and any set can be unshared. Your audio
+          never leaves either way.</li>
         <li data-t="privacy.c5"><b>No analytics SDK, no tracking, no trail of where you go.</b>
-          The only time Catchy uses your location is when you tap <em data-swift="LiveBlock.swift::Pin the venue">Pin the venue</em>, once
-          per set, to save where the set was. Your exact coordinates never leave your
-          phone. What travels is the venue's name and an approximate location — a map
-          cell about 150 m across — and only where the set itself goes: with a set you
-          share, or to a friend you let join you. The cell is there so that friends'
-          phones at the same place can be joined into one shared set. Nothing else
-          about where you are ever leaves your phone. Our server does
+          The only time Catchy uses your location is when you tap <em>Pin the venue</em>, once
+          per set, to save where the set was. Your exact coordinates are never sent
+          to Catchy; like the rest of the app's data, they are part of your phone's
+          backup if you keep one. What travels is the venue's name and an approximate
+          location — a map cell about 150 m across — and only where the set itself
+          goes: with a set you share, or to a friend you let join you. The cell is
+          there so that phones at the same show can be joined into one shared record
+          of it, whether or not their owners are friends. Nothing else about where
+          you are is ever sent to Catchy. Our server does
           the connecting — friend links, invitations, the pages you share — and
           never sees your audio, or a name you gave a set you didn't share (a
           private set sends only the diagnostics and usage data below, as
           catalog identifiers, counts and times — and an Insights question when you
           ask one; a set made from a link you paste, or a recording you add to
           one, also sends that link, and the title and artist of a song Apple
-          Music has no exact match for, to look it up on SoundCloud). Open a song in
-          Spotify and a random install ID
-          goes along with that one request and nothing else; it's tied to
-          nothing about you and resets if you reinstall.</li>
+          Music has no exact match for, to look it up on SoundCloud).</li>
         <li data-t="privacy.c6"><b>Diagnostics and usage data, each with its own switch.</b>
           After a set ends, again after it is reviewed, and again if its
           numbers change, the app sends capture diagnostics: counters about
@@ -1672,7 +1672,8 @@
     <span>© 2026 Al Tiro LLC</span><br>
     <span data-t="footer.example">Names, places, song titles, artwork and times on these screens are example data.</span><br>
     <span data-t="footer.applang" class="applang" hidden>The app itself is in English for now.</span>
-    <a href="privacy.html" data-t="footer.privacy">Privacy</a>
+    <span lang="en">By using this page you agree to the Terms of Service.</span><br>
+    <a href="terms.html" lang="en">Terms of Service</a> · <a href="privacy.html" lang="en">Privacy Policy</a>
   </footer>
 
 </div>
@@ -1753,7 +1754,7 @@ const ES = {
   'friends.note': 'Las dos son la app como está hoy. En la pestaña de Amigos llega la gente y llegan sus sets; la campana es lo que hicieron con los tuyos.',
   'friends.c1': '<b>Agrega a un amigo por @usuario, por código o por link.</b> Busca un usuario y toca <em lang=\'en\'>Ask to connect</em>, intercambien códigos en persona, o manda un link — quien lo abra puede pedirlo desde ahí. Si son varios en una mesa, <em lang=\'en\'>start a room</em>: un código para todos, y se cierra solo a los quince minutos.',
   'friends.c2': `<b>Quién estuvo ahí es parte del set.</b> Agrega a la gente con la que estás — desde la pantalla en vivo mientras corre (<em lang='en'>Who's with you?</em>) o desde el set después (<em lang='en'>Who was there?</em>). Reciben el set <em lang='en'>as it's caught</em>, y su copia lleva <em lang='en'>Joined</em>.`,
-  'friends.c3': '<b>Un set terminado les llega solo a tus amigos</b> — la lista de canciones, los horarios, y el nombre que le pusiste. Catchy se detiene y te pregunta la primera vez que pasa, hay un interruptor para eso, y cualquier set se puede dejar de compartir desde su propio menú ⋯ (<em lang=\'en\'>Stop sharing with friends</em>). Y se queda así: desaparece de su app, y no vuelve.',
+  'friends.c3': '<b>Un set terminado les llega solo a tus amigos</b> — la lista de canciones, los horarios, y el nombre que le pusiste. Hay un interruptor para eso, y cualquier set se puede dejar de compartir desde su propio menú ⋯ (<em lang=\'en\'>Stop sharing with friends</em>). Y se queda así: desaparece de su app, y no vuelve.',
   'friends.c4': '<b>Reacciones y comentarios, y una campana que dice quién.</b> <em lang=\'en\'>Activity</em> agrupa lo que pasó en <em lang=\'en\'>Today</em> y <em lang=\'en\'>Earlier</em>, y cada fila lleva la cara de quien lo hizo. Nombres, nunca un número.',
   'friends.c5': '<b>Un link que cualquiera puede abrir.</b> Un set compartido es una página en <em>share.joincatchy.com</em> — la lista de canciones, la línea de tiempo, las estrellas que le pusiste — y <em lang=\'en\'>anyone with this link can see it</em>, sin app y sin cuenta. Si lo revocas, <em lang=\'en\'>the page goes dark</em>.',
   'you.tag.profile': 'tu perfil',
@@ -1777,8 +1778,8 @@ const ES = {
   'privacy.c1': '<b>El sonido en sí nunca sale.</b> Tu celular convierte, ahí mismo en el dispositivo, lo que oye en una huella acústica y manda solo eso — nunca el audio — al servicio Shazam de Apple para identificarlo. El audio del que sacó la huella se descarta en el acto.',
   'privacy.c2': '<b>Solo se guarda audio de lo que te vamos a pedir que decidas tú</b> — un clip corto por cada canción de la que no estuvo segura, y por cada momento que no pudo nombrar. Quedan en tu celular, se borran solos cuando terminas de revisar el set (o a los 30 días si nunca lo haces), y salen del dispositivo únicamente si tú decides compartir uno. La única excepción es un clip al que le tocas <em lang=\'en\'>Keep clip</em>: ese queda tuyo hasta que lo borres.',
   'privacy.c3': '<b>Cuando no se puede identificar en el momento</b> — sin señal, o con el servicio caído — ese tramo de audio espera en el celular hasta que se pueda resolver, y se borra apenas se resuelve. Ese es el precio de no perderlo.',
-  'privacy.c4': '<b>La cuenta es real, y es para los amigos.</b> Capturar, revisar y tu biblioteca no requieren registro ni contraseña, y abrir un set que alguien comparte contigo no requiere nada. Iniciar sesión (Apple o Google) es lo que respalda tu código de amigo, tu lista de amigos y tus links compartidos, para que lleguen a un celular nuevo — y agregar a un amigo te la pide, igual que pegar el link de un set. Al iniciar sesión también eliges tu @usuario — el servidor lo guarda, así te encuentran tus amigos, y puedes cambiarlo más adelante (una vez cada 30 días) — igual que el nombre visible si agregas uno, y un perfil con tus números, el disco que elegiste y tu @instagram si lo agregaste, todo lo cual puedes apagar. Cuando ya tienes amigos, un set terminado les llega salvo que lo desactives — Catchy te pregunta la primera vez que pasa, y cualquier set se puede dejar de compartir. Tu audio no sale del celular en ningún caso.',
-  'privacy.c5': '<b>Sin SDK de analítica de terceros, sin rastreo, sin historial de por dónde andas.</b> La única vez que Catchy usa tu ubicación es cuando tocas <em lang=\'en\' data-swift="LiveBlock.swift::Pin the venue">Pin the venue</em>, una vez por set, para guardar dónde fue ese set. Tus coordenadas exactas nunca salen de tu celular. Lo que viaja es el nombre del lugar y una ubicación aproximada — una celda del mapa de unos 150 m de lado — y solo por donde va el set mismo: con un set que compartes, o a un amigo al que dejas sumarse. La celda está para que los celulares de amigos que están en el mismo lugar puedan unirse en un mismo set compartido. Nada más sobre dónde estás sale de tu celular. Nuestro servidor se encarga de conectar — los vínculos entre amigos, las invitaciones, las páginas que compartes — y nunca ve tu audio, ni el nombre que le pusiste a un set que no compartiste (de un set privado salen solo los diagnósticos y los datos de uso de abajo, como identificadores de catálogo, conteos y horas — y una pregunta de Insights cuando tú la haces; un set hecho con un link que pegas, o una grabación que le agregas a uno, también manda ese link, y el título y el artista de una canción para la que Apple Music no tiene una coincidencia exacta, para buscarla en SoundCloud). Si abres una canción en Spotify, va un identificador de instalación aleatorio con esa petición y nada más; no está atado a nada tuyo y se reinicia si reinstalas.',
+  'privacy.c4': '<b>La cuenta es real, y es para los amigos.</b> Capturar, revisar y tu biblioteca no requieren registro ni contraseña, y abrir un set que alguien comparte contigo no requiere nada. Iniciar sesión (Apple o Google) es lo que respalda tu código de amigo, tu lista de amigos y tus links compartidos, para que lleguen a un celular nuevo — y agregar a un amigo te la pide, igual que pegar el link de un set, salvo el set gratis del mes desde un link de YouTube. Al iniciar sesión también eliges tu @usuario — el servidor lo guarda, así te encuentran tus amigos, y puedes cambiarlo más adelante (una vez cada 30 días) — igual que el nombre visible si agregas uno, y un perfil con tus números, el disco que elegiste y tu @instagram si lo agregaste, todo lo cual puedes apagar. Cuando ya tienes amigos, un set terminado les llega salvo que lo desactives, y cualquier set se puede dejar de compartir. Tu audio no sale del celular en ningún caso.',
+  'privacy.c5': '<b>Sin SDK de analítica de terceros, sin rastreo, sin historial de por dónde andas.</b> La única vez que Catchy usa tu ubicación es cuando tocas <em lang=\'en\'>Pin the venue</em>, una vez por set, para guardar dónde fue ese set. Tus coordenadas exactas nunca se envían a Catchy; como el resto de los datos de la app, son parte del respaldo de tu celular si lo haces. Lo que viaja es el nombre del lugar y una ubicación aproximada — una celda del mapa de unos 150 m de lado — y solo por donde va el set mismo: con un set que compartes, o a un amigo al que dejas sumarse. La celda está para que los celulares que están en el mismo show puedan unirse en un mismo registro compartido de ese show, sean o no amigos sus dueños. Nada más sobre dónde estás se envía a Catchy. Nuestro servidor se encarga de conectar — los vínculos entre amigos, las invitaciones, las páginas que compartes — y nunca ve tu audio, ni el nombre que le pusiste a un set que no compartiste (de un set privado salen solo los diagnósticos y los datos de uso de abajo, como identificadores de catálogo, conteos y horas — y una pregunta de Insights cuando tú la haces; un set hecho con un link que pegas, o una grabación que le agregas a uno, también manda ese link, y el título y el artista de una canción para la que Apple Music no tiene una coincidencia exacta, para buscarla en SoundCloud).',
   'privacy.c6': '<b>Diagnósticos y datos de uso, cada uno con su propio interruptor.</b> Cuando termina un set, de nuevo después de revisarlo y otra vez si cambian sus números, la app manda los diagnósticos de captura: contadores de la captura y de cada una de sus horas, una fila por canción con lo que hiciste con ella en la revisión, y cada ventana de reconocimiento — identificadores de catálogo y números, más el modelo de tu celular y su versión de iOS. Un pequeño registro de inicio sale cuando se abre el micrófono, y un resumen del dispositivo una vez al día. Mientras la usas, la app manda datos de uso: lo que haces en ella, como conteos y horas, con la versión de la app, el modelo de tu celular y su versión de iOS. Nunca audio, nunca una grabación, nunca títulos de canciones, nombres de sets ni nada que hayas escrito. Los dos están para arreglar problemas y mejorar la app. Si apagas cualquiera (<em lang=\'en\'>Share usage data</em> es el segundo), se borra lo que mandó; si borras un set, se borran sus datos.',
   'privacy.c7': '<b>Pregunta por un artista, y esa única pregunta sale del teléfono.</b> Al abrir la ficha de una canción, Catchy inicia la búsqueda de <em lang=\'en\'>✦ Insights</em> para que la respuesta esté lista si tocas: el título y el artista de la canción van a nuestro servidor, y el nombre del artista a MusicBrainz, la enciclopedia musical pública, para confirmar que es el correcto. En cualquier set, compartido o privado — eres tú preguntando por un artista, no el set reportándose, y nada más del set va con eso.',
   'privacy.more': 'La política de privacidad completa →',
@@ -1789,7 +1790,6 @@ const ES = {
   'footer.made': 'Hecho con ♥ por Ignacio.',
   'footer.example': 'Los nombres, los lugares, los títulos, las portadas y los horarios de estas pantallas son datos de ejemplo.',
   'footer.applang': 'Las pantallas de la app están en inglés: así se ve hoy.',
-  'footer.privacy': 'Privacidad',
 
   'doc.title': 'Catchy — descubre cada canción que sonó',
   'doc.description': 'Catchy escucha mientras suena la música y va nombrando lo que oye — con honestidad, incluyendo lo que se le escapó — así te llevas el set entero a casa como una playlist que puedes guardar y compartir.',
