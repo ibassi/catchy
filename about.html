@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catchy — know every song that played</title>
+<meta name="description" content="Catchy listens along while music is playing and names what it hears — honestly, including what it missed — so the whole set comes home as a playlist you can keep and share.">
+<link rel="canonical" href="https://joincatchy.com/">
+<link rel="icon" type="image/png" sizes="180x180" href="art/catchy-icon-51-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="art/catchy-icon-51-180.png">
+<meta property="og:site_name" content="Catchy">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joincatchy.com/">
+<meta property="og:title" content="Catch a song, or the whole set.">
+<meta property="og:description" content="Catchy listens along while music is playing and names what it hears — honestly, including what it missed — so the whole set comes home as a playlist you can keep and share.">
+<meta property="og:image" content="https://joincatchy.com/art/catchy-og-51.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="The Catchy app icon: the Catchy logo in white on violet.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "Catchy", "alternateName": ["Catchy: Live Music Captured", "joincatchy.com"], "url": "https://joincatchy.com/"}
+</script>
+
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0618;
+    --text: #f5f5f7;
+    --dim: rgba(245, 245, 247, 0.58);
+    --faint: rgba(245, 245, 247, 0.48);
+    --accent: #a78bfa;
+    --accent-deep: #7c5cf0;
+    --ink: #0b0618;
+    --confident: #34d399;
+    --review: #fbbf24;
+    --star: #e879f9;
+    --unknown: #f87171;
+    --surface: rgba(255, 255, 255, 0.075);
+    --surface-raised: rgba(255, 255, 255, 0.13);
+    --line: rgba(255, 255, 255, 0.09);
+    --rail-unnamed: rgba(255, 255, 255, 0.20);
+    --rail-gap: rgba(255, 255, 255, 0.10);
+    --radius-card: 20px;
+    --radius-cover: 14px;
+    --radius-art: 12px;
+    --radius-banner: 12px;
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 12px;
+    --space-l: 16px;
+    --space-xl: 24px;
+    --font-h-large: 800 28px;
+    --font-h-medium: 800 24px;
+    --font-h-sub: 400 14px;
+    --font-section-label: 700 12px;
+    --font-body: 400 15px;
+    --font-track-title: 600 15px;
+    --font-track-sub: 400 12.5px;
+    --font-chip: 500 12.5px;
+    --font-time: 400 12px;
+    --font-tab: 600 10.5px;
+    --font-display-title: 900 34px;
+    --font-display-venue: 700 13.5px;
+    --font-display-meta: 600 11px;
+    --font-display-state: 700 10px;
+    --font-display-person-name: 900 28px;
+
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+    --page: #0b0b11;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, p, ul, li, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--page); overflow-x: hidden; }
+  body {
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+  /* Language. The marketing copy switches; the phone screens do not, because
+     the app itself is English-only — translating a screenshot would be a lie. */
+  .langbar { display: none; justify-content: center; gap: 4px; padding: 20px 0 0; }
+  .lang {
+    font: 500 12.5px/1 var(--sans); color: var(--faint); cursor: pointer;
+    background: none; border: 1px solid transparent; border-radius: 99px; padding: 6px 12px;
+  }
+  .lang:hover { color: var(--dim); }
+  .lang[aria-pressed="true"] {
+    color: var(--accent); background: var(--surface);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .applang { display: block; margin-bottom: 6px; }
+  .applang[hidden] { display: none; }
+
+  /* ---------------------------------------------------------------- hero */
+  .hero { position: relative; padding: 76px 0 12px; text-align: center; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40px -200px auto; height: 340px;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent-deep) 28%, transparent), transparent 65%);
+  }
+  .wordmark { position: relative; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .brandlogo { --h: 36px; display: inline-block; vertical-align: top; height: var(--h); width: calc(var(--h) * 4.3176); color: var(--accent); }
+  .eyebrow {
+    position: relative; display: inline-block; margin: 26px 0 16px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 99px; padding: 6px 14px;
+  }
+  h1 {
+    position: relative; font-size: clamp(34px, 9vw, 46px); font-weight: 800;
+    letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; margin-bottom: 18px;
+  }
+  .lede { position: relative; font-size: 16.5px; color: var(--dim); text-wrap: pretty; max-width: 52ch; margin: 0 auto; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .versus {
+    position: relative; margin: 22px auto 0; max-width: 44ch;
+    font-size: 16px; font-weight: 700; letter-spacing: -.015em; color: var(--text); text-wrap: balance;
+  }
+  .versus b { color: var(--accent); font-weight: 700; }
+  /* the one line about money, directly under the versus line: what stays
+     free, and what the paid tier adds. Quieter than the versus, louder
+     than the step chips. */
+  .versus-sub { position: relative; margin: 10px auto 0; max-width: 48ch; font-size: 13.5px; color: var(--dim); text-wrap: pretty; }
+  .versus-sub b { color: var(--text); font-weight: 600; }
+  .pro {
+    display: inline-block; font: var(--font-display-state)/1 var(--sans);
+    letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-radius: 99px; padding: 3px 6px; vertical-align: 1px;
+  }
+
+  /* the loop — each step jumps to its section */
+  .loop { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 36px 0 0; }
+  @media (min-width: 580px) { .loop { grid-template-columns: repeat(4, 1fr); } }
+  .step {
+    display: block; text-decoration: none; color: inherit; text-align: left;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-cover);
+    padding: 13px 14px; transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+  .step:hover, .step:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--surface-raised); transform: translateY(-2px);
+  }
+  .step .n { font: var(--font-section-label)/1 var(--sans); letter-spacing: .1em; color: var(--accent); }
+  .step .t { font-size: 14.5px; font-weight: 700; margin-top: 6px; letter-spacing: -.01em; }
+  .step .d { font-size: 12.5px; color: var(--dim); margin-top: 2px; line-height: 1.35; }
+  .step .go { font-size: 12.5px; color: var(--faint); margin-top: 6px; }
+
+  /* The four steps are the loop — the product's whole promise. These two are
+     worth finding but are not steps, so they sit under it, quieter. */
+  .loop-more {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+    margin-top: 16px; font-size: 12.5px;
+  }
+  .loop-more a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+  .loop-more a:hover, .loop-more a:focus-visible { color: var(--accent); border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 28px;
+    text-decoration: none; border-radius: 99px; padding: 15px 26px;
+    font-size: 15px; font-weight: 700; color: var(--ink);
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--accent-deep) 40%, transparent);
+  }
+  .cta-note { font-size: 12.5px; color: var(--faint); margin-top: 12px; }
+
+  /* ------------------------------------------------------------ sections */
+  .shot { padding: 72px 0 8px; scroll-margin-top: 24px; }
+  .shot-head { text-align: center; margin-bottom: 26px; }
+  .shot-head .ctx {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
+  }
+  .shot-head .ctx b { color: var(--accent); font-weight: 700; }
+  .shot-head h2 { font-size: 27px; font-weight: 800; letter-spacing: -.03em; margin-top: 8px; text-wrap: balance; }
+  .shot-head p { font-size: 15px; color: var(--dim); max-width: 48ch; margin: 12px auto 0; text-wrap: pretty; }
+  .shot-head p strong { color: var(--text); font-weight: 600; }
+  .stage { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  @media (min-width: 920px) {
+    .stage.duo { width: 880px; margin-left: calc(50% - 440px); }
+  }
+  .pane { position: relative; padding: 30px 10px 10px; }
+  .pane-tag {
+    position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+    font: var(--font-display-state)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+    background: var(--page); padding: 0 10px; white-space: nowrap; color: var(--faint);
+  }
+  .stage-note {
+    max-width: 52ch; margin: 22px auto 0; text-align: center;
+    font-size: 13px; color: var(--faint); line-height: 1.5; text-wrap: pretty;
+  }
+
+  /* ProfileAvatar: the disc a person wears everywhere they appear — the
+     face they picked, on the hue their handle hashes to. */
+  .avatar {
+    width: 34px; height: 34px; border-radius: 99px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 15px;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .avatar.h1 { background: color-mix(in srgb, var(--star) 22%, transparent); }
+  .avatar.h2 { background: color-mix(in srgb, var(--confident) 18%, transparent); }
+  .avatar.h3 { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .avatar.h4 { background: color-mix(in srgb, var(--review) 18%, transparent); }
+  .avatar.big { width: 44px; height: 44px; font-size: 19px; }
+  .claims { margin: 26px auto 0; max-width: 52ch; border-top: .5px solid var(--line); }
+  .claims li {
+    position: relative; padding: 14px 2px 14px 28px;
+    font-size: 14px; color: var(--dim); line-height: 1.5; text-wrap: pretty;
+    border-bottom: .5px solid var(--line);
+  }
+  .claims li::before {
+    content: "✓"; position: absolute; left: 2px; top: 14px;
+    color: var(--confident); font-weight: 700;
+  }
+  .claims b { color: var(--text); font-weight: 600; }
+  .claims em { font-style: italic; color: var(--faint); }
+
+  /* -------------------------------------------------------- phone chrome */
+  /* A real iPhone is 390pt across, and every size inside these frames is the
+     app's own point value. Rather than squeeze the layout on a narrow screen
+     — which would truncate rows the app doesn't truncate — scale the whole
+     frame down and keep the proportions exact. The min() is the fallback for
+     anything that doesn't support zoom. */
+  .phone {
+    width: min(390px, calc(100vw - 28px));
+    background: var(--bg); border-radius: 50px;
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 9px #050507;
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+  }
+  @media (max-width: 429px) { .phone { zoom: .90; width: 390px; } }
+  @media (max-width: 399px) { .phone { zoom: .85; width: 390px; } }
+  @media (max-width: 374px) { .phone { zoom: .80; width: 390px; } }
+  @media (max-width: 340px) { .phone { zoom: .70; width: 390px; } }
+  .statusbar {
+    height: 54px; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 0 30px 4px; font-size: 14px; font-weight: 600;
+  }
+  .statusbar .right { color: var(--dim); font-size: 12px; }
+  .screen { padding: 4px var(--space-l) var(--space-xl); }
+  .screen.with-tabs { padding-bottom: var(--space-xl); }
+  .navbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 2px 0 10px; font-size: 17px; font-weight: 600;
+  }
+  .navbar .back, .navbar .more { color: var(--dim); font-size: 17px; width: 24px; }
+  .navbar .more { text-align: right; }
+  .navbar .title { flex: 1; text-align: center; }
+
+  /* ----------------------------------------------------------- app atoms */
+  .t-hlarge  { font: var(--font-h-large)/1.12 var(--sans); letter-spacing: -.03em; }
+  .t-hmedium { font: var(--font-h-medium)/1.15 var(--sans); letter-spacing: -.02em; }
+  .t-hsub    { font: var(--font-h-sub)/1.35 var(--sans); color: var(--dim); }
+  .t-title   { font: var(--font-track-title)/1.25 var(--sans); }
+  .t-sub     { font: var(--font-track-sub)/1.3 var(--sans); color: var(--dim); }
+  .t-time    { font: var(--font-time)/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--faint); }
+
+  /* Only the label itself is uppercased in the app — the trailing action is not. */
+  .section-label {
+    display: flex; align-items: center; gap: var(--space-s);
+    font: var(--font-section-label)/1 var(--sans); letter-spacing: .8px;
+    color: var(--faint); padding: var(--space-xl) 0 var(--space-m);
+  }
+  .section-label > span.lab { text-transform: uppercase; }
+  .section-label .count {
+    font: 700 13px/1 var(--sans); color: var(--dim); letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  /* the ruled group header (the review page's `.ghead`): hairline above
+     and below, the mark leading, the verbs riding the trailing edge. */
+  .section-label.band {
+    min-height: 48px; padding: var(--space-m) 0;
+    border-top: .5px solid var(--line); border-bottom: .5px solid var(--line);
+    margin-top: var(--space-l);
+  }
+  .section-label .act { margin-left: auto; display: flex; gap: var(--space-m); color: var(--accent); }
+  .section-label .act.plain { font: 600 12px/1 var(--sans); letter-spacing: 0; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-card); padding: var(--space-l);
+  }
+  .card.rows { background: none; border: none; border-radius: 0; padding: 0; }
+  .card.rows > .row + .row { border-top: .5px solid var(--line); }
+  .card.amber { border-color: color-mix(in srgb, var(--review) 30%, transparent); }
+  .card.red   { border-color: var(--rail-unnamed); }
+
+  .dot { width: 8px; height: 8px; border-radius: 99px; flex-shrink: 0; }
+
+  /* ------------------------------------------------------ the register */
+  .sline { width: 3px; border-radius: 1.5px; flex-shrink: 0; height: 14px; }
+  .sline.g { background: var(--confident); box-shadow: 0 1px 6px color-mix(in srgb, var(--confident) 45%, transparent); }
+  .sline.a { background: var(--review);    box-shadow: 0 1px 6px color-mix(in srgb, var(--review) 40%, transparent); }
+  .sline.u { background: var(--rail-unnamed);   box-shadow: 0 1px 6px color-mix(in srgb, var(--rail-unnamed) 40%, transparent); }
+  .sline.p { background: var(--accent);    box-shadow: none; }
+  .sline.sm { height: 8px; }
+  .sline.chip { height: 10px; box-shadow: none; }
+  .eyeb {
+    font: var(--font-display-state)/1 var(--sans); letter-spacing: .8px;
+    text-transform: uppercase; color: var(--faint);
+  }
+
+  /* the ruled counters band — RuledStatBand: hairline above and below,
+     one hairline between columns, uppercase label over a tabular figure.
+     The set page's stats, the review page's triad, the Profile's four. */
+  .statband {
+    display: flex; margin-top: 13px;
+    border-top: .5px solid var(--line); border-bottom: .5px solid var(--line);
+  }
+  .statband > div { flex: 1; min-width: 0; padding: 10px 0 10px 14px; }
+  .statband > div:first-child { padding-left: 2px; }
+  .statband > div + div { border-left: .5px solid var(--line); }
+  .statband .k { display: flex; align-items: center; gap: 5px; }
+  .statband .k .eyeb { white-space: nowrap; }
+  .statband.four > div { padding-left: 10px; }
+  .statband.four .k .eyeb { font-size: 9px; letter-spacing: .4px; }
+  .statband .v {
+    font: 800 22px/1 var(--sans); letter-spacing: -.02em; margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .statband .v small { font: 600 11.5px/1 var(--sans); color: var(--dim); margin-left: 2px; }
+
+  /* the identity lockup — LockupBlock: the title in display caps, the
+     venue tracked under it, the facts line in the eyebrow voice, and the
+     state as a WORD in the top corner (the pill is retired). */
+  .lockup { position: relative; margin-top: var(--space-s); padding-right: 96px; }
+  .lockup h3 {
+    font: var(--font-display-title)/0.98 var(--sans); letter-spacing: .005em;
+    text-transform: uppercase; margin: 0;
+  }
+  .lockup .venue {
+    font: var(--font-display-venue)/1.2 var(--sans); letter-spacing: .15em;
+    text-transform: uppercase; color: var(--dim); margin-top: 6px;
+  }
+  .lockup .meta {
+    display: flex; align-items: center; gap: 7px; margin-top: 8px;
+    font: var(--font-display-meta)/1 var(--sans); letter-spacing: .11em;
+    text-transform: uppercase; color: var(--faint); font-variant-numeric: tabular-nums;
+  }
+  .lockup .meta .mstar { display: inline-flex; align-items: center; gap: 3px; color: var(--star); letter-spacing: .02em; }
+  .lockup .state {
+    position: absolute; right: 0; top: 4px;
+    font: var(--font-display-state)/1 var(--sans); letter-spacing: .9px; text-transform: uppercase;
+  }
+  .lockup .state.done { color: var(--confident); }
+  .lockup .state.owed { color: var(--review); }
+
+  /* the door row — the roster-row idiom: glyph, verb, one trailing seat */
+  .door { display: flex; align-items: center; gap: var(--space-m); padding: 12px 0; min-height: 44px; }
+  .door + .door { border-top: .5px solid var(--line); }
+  .door .g { width: 20px; flex-shrink: 0; text-align: center; color: var(--dim); font-size: 14px; }
+  .door .w { flex: 1; min-width: 0; font: var(--font-body)/1.25 var(--sans); }
+  .door .w small { display: block; font: var(--font-track-sub)/1.3 var(--sans); color: var(--dim); margin-top: 2px; }
+  .door .val { font: var(--font-track-sub)/1 var(--sans); color: var(--dim); }
+  .door .val.on { font: var(--font-display-state)/1 var(--sans); letter-spacing: .8px; text-transform: uppercase; color: var(--confident); }
+  .door .chev { color: var(--faint); font-size: 14px; }
+  .yin {
+    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    font: 600 11px/1 var(--sans); color: var(--dim);
+    border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px;
+  }
+
+  /* the ⋯ menu, drawn open — verbs as WORDS */
+  .actmenu {
+    position: absolute; right: 14px; top: 84px; z-index: 20; width: 190px;
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: var(--radius-art); padding: 0 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.55);
+  }
+  .actmenu .r { display: flex; align-items: center; gap: 10px; min-height: 42px; font: 600 14px/1 var(--sans); }
+  .actmenu .r + .r { border-top: .5px solid var(--line); }
+  .actmenu .r span { margin-left: auto; color: var(--dim); font-size: 13px; }
+
+  /* the Activity rows — the bell's anatomy: sender disc, the sentence,
+     the clock in the trailing seat, unread as the leading line mark */
+  .brow { display: flex; align-items: flex-start; gap: var(--space-m); padding: 11px 0; position: relative; }
+  .brow + .brow { border-top: .5px solid var(--line); }
+  .brow .mk { position: absolute; left: -10px; top: 17px; }
+  .brow .m { flex: 1; min-width: 0; }
+  .brow .l { font: var(--font-body)/1.3 var(--sans); }
+  .brow .l b { font-weight: 700; }
+  .brow .q {
+    font: var(--font-track-sub)/1.35 var(--sans); color: var(--dim); margin-top: 4px;
+    padding-left: 9px; border-left: 2px solid var(--line);
+  }
+  .brow .verbs { display: flex; gap: 18px; margin-top: 8px; font: 700 13px/1 var(--sans); color: var(--accent); }
+  .brow .verbs .quiet { color: var(--dim); font-weight: 600; }
+  .brow .clk { font: var(--font-time)/1 var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; flex-shrink: 0; padding-top: 3px; }
+
+  /* the triage row's trailing block — R7's anatomy: [mark · clock] over
+     [Skip · Keep], the clock hard in its reserved column, the verbs as
+     words rather than two grey capsules. */
+  .trail { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .trail .tr1 { display: flex; align-items: center; gap: 7px; }
+  .trail .tr2 { display: flex; gap: 12px; font: 600 12px/1 var(--sans); }
+  .trail .tr2 .skip { color: var(--dim); }
+  .trail .tr2 .keep { color: var(--confident); }
+  .trail .tr2 .undone { color: var(--faint); font-weight: 500; }
+  .cliprow { display: flex; gap: var(--space-s); padding: 0 0 var(--space-s) 46px; }
+  .art {
+    width: 44px; height: 44px; border-radius: var(--radius-art); flex-shrink: 0;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    background-size: cover; background-position: center;
+  }
+  .art.q {
+    background: color-mix(in srgb, var(--rail-unnamed) 50%, transparent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--faint); font: var(--font-track-title)/1 var(--sans);
+  }
+  .art.amber { background: color-mix(in srgb, var(--review) 15%, transparent); }
+
+  .row { display: flex; align-items: center; gap: var(--space-m); padding: var(--space-s) 0; }
+  .row .meta { flex: 1; min-width: 0; }
+  .row .meta .t { font: var(--font-track-title)/1.25 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta .s {
+    font: var(--font-track-sub)/1.3 var(--sans); color: var(--dim); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .row .idx { font: var(--font-time)/1 var(--sans); color: var(--faint); width: 22px; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .stamp { font: var(--font-time)/1 var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; width: 56px; text-align: right; }
+
+  /* confidence bubble — fill only, no border (ListenCard / catch sheet) */
+  .bubble { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+  .bubble.amber { color: var(--review);  background: color-mix(in srgb, var(--review) 12%, transparent); }
+  .bubble.faint { color: var(--faint);   background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+  .circ {
+    width: 30px; height: 30px; border-radius: 99px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface-raised); color: var(--dim); font-size: 13px; line-height: 1;
+  }
+  .circ.on { color: var(--accent); font-size: 15px; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; border-radius: 99px; font-family: inherit;
+    font: var(--font-track-title)/1 var(--sans); padding: 16px 20px; width: 100%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--ink);
+  }
+  .btn.raised  { background: var(--surface-raised); color: var(--text); }
+  .btn.outline { background: transparent; color: var(--dim); border: 1px solid var(--line); }
+  .btn.small   { font: 600 13.5px/1 var(--sans); padding: 11px 14px; }
+
+  .clip-pill {
+    display: flex; align-items: center; justify-content: center; flex: 1;
+    font: 600 13.5px/1 var(--sans); color: var(--dim);
+    border: 1px solid var(--line); border-radius: 99px; padding: 11px 8px;
+  }
+  .timeline .bar { display: flex; gap: 2px; height: 44px; border-radius: 10px; overflow: hidden; }
+  .timeline .seg { border-radius: 3px; }
+  .timeline .seg.g { background: linear-gradient(180deg, color-mix(in srgb, var(--confident) 85%, transparent), color-mix(in srgb, var(--confident) 35%, transparent)); }
+  .timeline .seg.a { background: linear-gradient(180deg, color-mix(in srgb, var(--review) 85%, transparent),    color-mix(in srgb, var(--review) 30%, transparent)); }
+  .timeline .seg.u { background: linear-gradient(180deg, color-mix(in srgb, var(--rail-unnamed) 90%, transparent),   color-mix(in srgb, var(--rail-unnamed) 35%, transparent)); }
+  .timeline .seg.q { background: rgba(255,255,255,.07); }
+  .timeline .ticks {
+    display: flex; justify-content: space-between; margin-top: 6px;
+    font-size: 10.5px; color: var(--faint); font-variant-numeric: tabular-nums;
+  }
+  .scrubchip {
+    position: absolute; left: 50%; transform: translateX(-46%); bottom: calc(100% + 8px); z-index: 5;
+    display: flex; align-items: center; gap: var(--space-s); max-width: 240px;
+    background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-art);
+    padding: 8px 12px; box-shadow: 0 4px 10px rgba(0,0,0,.35);
+  }
+  .scrubchip .t { font: 600 13.5px/1.2 var(--sans); white-space: nowrap; }
+  .scrubchip .s { font-size: 11px; color: var(--dim); margin-top: 1px; white-space: nowrap; }
+  .hero-listen { display: flex; flex-direction: column; align-items: center; gap: var(--space-m); padding-top: var(--space-l); }
+  .disc-stack { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+  .ring {
+    position: absolute; width: 130px; height: 130px; border-radius: 99px;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); opacity: 0;
+  }
+  .disc {
+    position: relative; width: 124px; height: 124px; border-radius: 99px;
+    background: linear-gradient(135deg, #c3adff, var(--accent) 45%, var(--accent-deep));
+    box-shadow: 0 0 40px color-mix(in srgb, var(--accent-deep) 50%, transparent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .disc::before, .disc::after {
+    content: ""; position: absolute; border-radius: 99px; border: 1px solid rgba(255,255,255,.12);
+  }
+  .disc::before { inset: 13px; } .disc::after { inset: 26px; border-color: rgba(255,255,255,.08); }
+  .disc .lab { font-size: 15.5px; font-weight: 700; color: rgba(255,255,255,.96); }
+  .disc .sub { font-size: 8.7px; font-weight: 500; color: rgba(255,255,255,.58); margin-top: 3px; }
+  .hearing { display: flex; align-items: center; gap: 6px; font: var(--font-track-sub)/1.3 var(--sans); color: var(--dim); }
+  .hearing i { font-style: normal; color: var(--accent); }
+
+  .livehead { display: flex; align-items: center; padding-top: var(--space-s); }
+  .livehead .live { display: inline-flex; align-items: center; gap: 6px; font: 700 12.5px/1 var(--sans); color: var(--confident); }
+  .livehead .live .dot { background: var(--confident); box-shadow: 0 0 4px color-mix(in srgb, var(--confident) 70%, transparent); }
+  .livehead .elapsed { margin-left: auto; font: var(--font-time)/1 var(--sans); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .banner {
+    display: flex; gap: var(--space-m); align-items: flex-start;
+    margin-top: var(--space-m); padding: var(--space-m) 0;
+    border-top: .5px solid var(--line); border-bottom: .5px solid var(--line);
+  }
+  .banner .ic { color: var(--accent); font-size: 15px; line-height: 1.2; }
+  .banner .t { font: 600 12.5px/1.25 var(--sans); }
+  .banner .d { font-size: 11.5px; color: var(--dim); margin-top: 2px; line-height: 1.3; }
+
+  .dock {
+    border-top: .5px solid var(--line); background: var(--bg);
+    padding: var(--space-m) var(--space-l) var(--space-s);
+    display: flex; flex-direction: column; gap: var(--space-s);
+  }
+  .dock .pair { display: flex; gap: var(--space-m); }
+  .dock .note { font-size: 11.5px; color: var(--faint); text-align: center; line-height: 1.35; }
+
+  /* tab bar — icons mirror the SF Symbols the app uses */
+  .tabbar {
+    display: flex; align-items: flex-end; justify-content: space-around;
+    padding: var(--space-s) var(--space-l) 20px;
+    background: var(--bg); border-top: .5px solid var(--line);
+  }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-xs);
+    font: var(--font-tab)/1 var(--sans); color: var(--faint); flex: 1;
+  }
+  .tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .tab .glyph { font-size: 21px; line-height: 22px; }
+  .tab.active { color: var(--text); }
+  .tab.catch { color: var(--accent); transform: translateY(-8px); }
+  .tab.catch .puck {
+    width: 52px; height: 52px; border-radius: 99px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-deep) 50%, transparent);
+  }
+  .tab.catch .puck span { width: 16px; height: 16px; border-radius: 99px; background: rgba(255,255,255,.85); }
+
+  .muted { opacity: .4; }
+
+  /* ------------------------------------------------------- share artwork */
+  .cardframe { container-type: inline-size; width: 100%; margin: 0 auto; }
+  .sharecard {
+    width: 100%; max-width: 100%; min-width: 0; overflow: hidden;
+    aspect-ratio: 1200 / 560; padding: 4.33cqw;
+    border-radius: 2.4cqw; border: 1px solid var(--line);
+    background: radial-gradient(circle at 0% 0%, #2a1c55, #120b28 70%), #120b28;
+    display: flex; flex-direction: column;
+  }
+  .sharecard .head { display: flex; align-items: center; gap: 1.4cqw; }
+  .sharecard .brandlogo { --h: 3.67cqw; display: block; }
+  .sharecard .when { margin-left: auto; font-size: 2.25cqw; color: color-mix(in srgb, var(--text) 40%, transparent); }
+  .sharecard .title { font-size: 5.17cqw; font-weight: 800; letter-spacing: -.02em; margin-top: 2.4cqw; }
+  .sharecard .counts { font-size: 2.5cqw; font-weight: 500; color: var(--dim); margin-top: .8cqw; }
+  .sharecard .bar { display: flex; gap: .33cqw; height: 4.67cqw; margin-top: auto; }
+  .sharecard .bar div { border-radius: .83cqw; }
+  .sharecard .clocks { display: flex; justify-content: space-between; margin-top: 1cqw; font-size: 2cqw; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--text) 40%, transparent); }
+  .sharecard .tracks { font-size: 2.08cqw; color: var(--dim); margin-top: 1.4cqw; }
+  .sc-g { background: var(--confident); } .sc-a { background: var(--review); }
+  .sc-u { background: color-mix(in srgb, var(--rail-unnamed) 85%, transparent); }
+  .sc-q { background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+  .statcard {
+    width: 100%; max-width: 100%; min-width: 0; overflow: hidden;
+    aspect-ratio: 1; padding: 5.9cqw; border-radius: 3cqw; border: 1px solid var(--line);
+    background: radial-gradient(circle at 0% 0%, #1a1038, #0b0618 70%), #0b0618;
+    display: flex; flex-direction: column;
+  }
+  .statcard .head { display: flex; align-items: center; gap: 1.6cqw; margin-bottom: 4cqw; }
+  .statcard .brandlogo { --h: 5.9cqw; display: block; }
+  .statcard .since { margin-left: auto; font-size: 2.8cqw; color: color-mix(in srgb, var(--text) 40%, transparent); }
+  .statcard .body { display: flex; gap: 3cqw; flex: 1; min-height: 0; }
+  .statcard .tiles {
+    display: flex; flex-direction: column; width: 47cqw; flex-shrink: 0; min-height: 0;
+    border-top: .5px solid color-mix(in srgb, var(--text) 14%, transparent);
+  }
+  .statcard .tile {
+    flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw;
+    border-bottom: .5px solid color-mix(in srgb, var(--text) 14%, transparent);
+  }
+  .statcard .tile b { font-size: 7.8cqw; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .statcard .tile span {
+    font-size: 2.7cqw; font-weight: 700; letter-spacing: .16cqw; text-transform: uppercase;
+    color: color-mix(in srgb, var(--text) 58%, transparent);
+  }
+  .statcard .mosaic { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 1.4cqw; }
+  .statcard .mosaic i { flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; gap: .28cqw; align-self: stretch; }
+  .statcard .mosaic i em { display: block; border-radius: .46cqw; flex-shrink: 0; }
+  .statcard .foot { font-size: 2.8cqw; font-weight: 600; color: color-mix(in srgb, var(--accent) 80%, transparent); margin-top: 3cqw; }
+
+  /* -------------------------------------------------------------- extras */
+  .privacy { margin: 76px 0 0; }
+  .privacy .card {
+    background: none; border: none; border-radius: 0; padding: 26px 0 0;
+    border-top: .5px solid var(--line);
+  }
+  .privacy h2 { font-size: 23px; font-weight: 800; letter-spacing: -.025em; text-align: center; text-wrap: balance; }
+  .privacy .sub { text-align: center; font-size: 14px; color: var(--dim); margin: 8px auto 18px; max-width: 42ch; }
+  .privacy .more { text-align: center; margin-top: 16px; font-size: 13px; }
+  .privacy .more a { color: var(--accent); }
+
+  .close { text-align: center; padding: 76px 0 0; }
+  .close h2 { font-size: 27px; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+  .close p { font-size: 15px; color: var(--dim); margin: 10px auto 0; max-width: 42ch; }
+
+  footer { text-align: center; padding: 56px 20px 76px; font-size: 12.5px; color: var(--faint); line-height: 1.6; }
+  footer .wordmark { font-size: 15px; display: block; margin-bottom: 8px; }
+  footer .wordmark .brandlogo { --h: 24px; }
+  footer a { color: var(--faint); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ring { animation: ripple 3.2s ease-out infinite; }
+    .ring:nth-of-type(2) { animation-delay: 1.05s; }
+    .ring:nth-of-type(3) { animation-delay: 2.1s; }
+    .livehead .live .dot { animation: breathe 1.8s ease-in-out infinite; }
+  }
+  @keyframes ripple  { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(1.45); opacity: 0; } }
+  @keyframes breathe { 50% { opacity: .3; } }
+</style>
+
+<svg width="0" height="0" aria-hidden="true" class="sprite"><defs><g id="catchy-lockup" fill="currentColor"><path transform="translate(-153.600 -235.240)" d="M232.346 297.057L232.572 476.064C236.731 444.684 241.736 416.004 253.986 387.441C267.592 351.132 286.899 318.520 311.286 288.998C329.690 267.792 349.016 250.028 374.890 235.238L375.207 349.659C413.226 318.361 461.001 301.357 510.245 301.596C559.489 301.835 607.096 319.302 644.810 350.968L644.452 460.600C623.621 412.559 581.620 381.914 530.323 374.311C467.623 364.997 407.143 398.003 381.721 454.268C355.621 512.056 370.806 579.329 419.695 620.145C461.470 655.033 518.845 663.049 568.561 640.092C601.379 624.925 627.084 595.918 644.452 564.304L644.810 673.937C607.093 705.605 559.481 723.073 510.233 723.309C460.985 723.545 413.207 706.536 375.188 675.231L374.852 788.550C343.577 770.689 318.230 746.313 296.834 717.633C260.366 669.076 238.857 612.049 232.666 551.305L232.365 727.848C170.737 661.518 144.901 556.272 156.172 464.367C164.847 405.460 191.512 338.524 232.346 297.057ZM644.998 235.356C712.854 272.604 763.003 349.215 779.243 424.201C783.797 441.632 785.396 457.831 788.144 476.142L789.310 297.433C873.858 381.726 890.530 525.240 847.532 635.671C833.080 670.258 815.335 701.207 788.765 727.471L788.106 552.635C781.181 624.452 752.879 692.748 702.937 744.513C685.136 762.296 667.993 777.242 645.054 788.726L644.810 673.937C676.337 647.466 699.426 612.345 711.229 572.906C723.031 533.468 723.031 491.437 711.229 451.998C699.426 412.560 676.337 377.439 644.810 350.968L644.998 235.356Z"/><g transform="translate(821.314 87.000) scale(5.38940)"><path d="M 48.57 41.195 L 58.051 46.754 C 56.855 49.465 55.047 51.828 52.965 53.867 C 46.531 60.168 38.008 62.898 29.16 62.355 C 12.629 61.348 0 46.699 2.223 30.086 C 3.344 21.707 8.242 13.98 15.359 9.27 C 29.359 0 49.801 3.219 58.031 18.52 L 48.43 24.719 C 43.82 16.328 34.082 12.887 25.477 16.121 C 16.934 19.336 11.922 28.391 13.902 37.496 C 15.559 45.109 22.004 50.609 29.508 51.574 C 37.352 52.578 44.785 48.605 48.57 41.195"/><path d="M 83.723 52.449 C 91.977 52.805 98.324 46.086 97.969 38.645 C 97.781 34.738 95.871 31.16 92.59 28.77 C 88.547 25.82 83.445 25.121 78.766 27.395 C 73.684 29.867 71.09 35.219 71.574 40.738 C 72.129 47.125 77.141 52.168 83.723 52.449 M 98.746 60.887 L 98.633 55.629 C 96.125 57.816 93.723 59.672 90.656 60.77 C 80.164 64.523 68.637 60.586 63.578 50.285 C 60.258 43.535 60.379 35.617 63.621 28.891 C 66.656 22.594 72.48 18.258 78.871 17.004 C 86.285 15.547 93.348 17.82 98.645 22.969 L 98.738 17.934 L 109.008 17.902 L 109 43.996 L 109.008 60.875 Z M 98.746 60.887"/><path d="M 145.102 50.051 L 148.129 57.633 C 143.934 61.129 138.691 62.562 133.25 61.789 C 124.895 60.605 120.965 53.762 120.949 45.777 L 120.91 26.516 L 114.438 26.492 L 114.457 17.906 L 119.801 17.887 C 120.133 17.887 120.898 17.57 120.898 17.207 L 120.934 6.594 L 131.074 6.598 L 131.09 17.867 L 146.07 17.898 L 146.039 26.492 L 131.094 26.523 L 131.074 43.773 C 131.074 45.605 131.355 47.312 132.078 48.945 C 134.684 53.746 140.578 52.719 145.102 50.051"/><path d="M 163.07 47.824 C 165.965 51.539 170.395 53.039 174.949 52.246 C 179.016 51.535 182.645 48.684 184.371 44.48 L 193.285 47.242 C 190.18 57.539 180.816 62.738 170.621 62.09 C 159.672 61.395 151.211 53.078 150.102 42.207 C 149.176 33.137 153.25 24.262 161.238 19.641 C 172.254 13.262 187.75 17.027 193.031 29.164 L 184.16 33.195 C 182.039 28.383 177.332 25.867 172.285 25.988 C 168.766 26.074 165.52 27.543 163.258 30.352 C 159.25 35.324 159.039 42.652 163.07 47.824"/><path d="M 229.75 60.863 L 229.734 36.25 C 229.73 34.938 229.32 33.578 228.914 32.41 C 227.594 28.59 224.152 26.34 220.188 26.172 C 215.664 25.98 211.824 28.465 210.145 32.703 C 209.172 35.164 208.938 37.746 208.934 40.477 L 208.898 60.883 L 198.711 60.875 L 198.707 3.043 L 208.902 2.992 L 208.906 22.402 C 210.395 21.062 211.656 19.902 213.312 19 C 220.934 14.859 231.484 15.973 236.953 22.828 C 239.254 25.711 240.77 29.352 240.777 33.148 L 240.824 60.914 Z M 229.75 60.863"/><path d="M 279.625 17.039 L 266.605 46.312 L 253.918 17.043 L 242.52 17.066 L 260.977 58.973 L 260.957 59.012 L 253.781 75.043 L 265.199 75.047 L 291.016 17.086 Z M 279.625 17.039"/></g></g></defs></svg>
+
+<div class="wrap">
+
+    <div class="langbar">
+    <button class="lang" data-lang="en" aria-pressed="true">English</button>
+    <button class="lang" data-lang="es" lang="es" aria-pressed="false">Español</button>
+  </div>
+
+  <section class="hero" data-slice="1">
+    <span class="wordmark"><svg class="brandlogo" role="img" aria-label="Catchy" viewBox="0 0 2389.734 553.490"><use href="#catchy-lockup"/></svg></span><br>
+    <span class="eyebrow" data-t="hero.eyebrow">friends &amp; family alpha · on TestFlight</span>
+    <h1 data-t="hero.h1">Know every song that played.</h1>
+    <p class="lede" data-t="hero.lede">
+      Wherever the music is coming from — a DJ, a bar, a party, someone
+      else's aux — start <strong>Catchy</strong> when it starts. It listens
+      along and names what it hears, hour after hour, and is honest about
+      the bits it couldn't. Afterwards the whole thing is yours: a tracklist,
+      a timeline of what played, and a card you can send your friends.
+    </p>
+        <p class="versus" data-t="hero.versus">Catch <b>a song</b>, or <b>the whole set</b>.</p>
+    <p class="versus-sub" data-t="hero.pro"><b>Capturing a set, reviewing it and sharing it stay free. Always.</b>
+      Catchy Pro adds Insights, Apple Music export and capture with no signal.</p>
+
+    <nav class="loop">
+      <a class="step" href="#catch">
+        <div class="n">1</div><div class="t" data-t="step1.t">Catch</div>
+        <div class="d" data-t="step1.d">one tap when the music starts</div><div class="go" data-t="step.go">see it →</div>
+      </a>
+      <a class="step" href="#review">
+        <div class="n">2</div><div class="t" data-t="step2.t">Review</div>
+        <div class="d" data-t="step2.d">settle the maybes, whenever</div><div class="go" data-t="step.go">see it →</div>
+      </a>
+      <a class="step" href="#playlist">
+        <div class="n">3</div><div class="t" data-t="step3.t">Set</div>
+        <div class="d" data-t="step3.d">the whole set, in order</div><div class="go" data-t="step.go">see it →</div>
+      </a>
+      <a class="step" href="#share">
+        <div class="n">4</div><div class="t" data-t="step4.t">Share</div>
+        <div class="d" data-t="step4.d">a card of the set, for the chat</div><div class="go" data-t="step.go">see it →</div>
+      </a>
+    </nav>
+
+    <nav class="loop-more">
+      <a href="#friends" data-t="more.friends">Friends &amp; shared sets</a>
+      <a href="#you" data-t="more.you">Your profile</a>
+      <a href="#pro" data-t="more.pro">What Pro adds</a>
+      <a href="#privacy" data-t="more.privacy">What it keeps</a>
+    </nav>
+
+    <a class="cta" href="https://testflight.apple.com/join/hEEk8fKf" data-t="cta">Join Catchy →</a>
+    <p class="cta-note" data-t="cta.note">iPhone · iOS 18 or newer · nothing to sign up for</p>
+  </section>
+
+    <section class="shot" id="catch" data-slice="2">
+    <div class="shot-head">
+      <div class="ctx" data-t="catch.ctx">step <b>1</b> · while the music is playing</div>
+      <h2 data-t="catch.h2">Start it once, then tap for what matters.</h2>
+      <p data-t="catch.p"><strong>Tap the disc for any song you have to have</strong> — that's
+         the one it answers on the spot, and it works straight from the lock
+         screen without unlocking. In between, leave the phone where it can
+         hear and it keeps adding what it can pick up on its own. Anything it
+         can't name is still marked, with the moment saved, so nothing
+         disappears quietly.</p>
+    </div>
+    <div class="stage">
+      <div class="phone" lang="en">
+        <div class="statusbar"><span>1:34</span><span class="right">◧ 71%</span></div>
+        <div class="screen">
+
+          <div class="livehead">
+            <span class="live"><span class="dot"></span>Live</span>
+            <span class="elapsed">3:12:44</span>
+          </div>
+
+          <div class="banner">
+            <span class="ic">◔</span>
+            <div>
+              <div class="t">Hard to hear in here</div>
+              <div class="d">15 seconds out of the pocket catches more</div>
+            </div>
+          </div>
+
+          <div class="hero-listen">
+            <div class="disc-stack">
+              <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+              <div class="disc">
+                <div class="lab">Tap to catch</div>
+              </div>
+            </div>
+            <div class="t-hmedium">32 songs caught</div>
+            <div class="hearing"><i>♪</i><span>In This Bih' — Still playing</span></div>
+          </div>
+
+          <div class="section-label">
+            <span class="lab">Songs</span>
+            <span class="act">+ Add</span>
+          </div>
+                    <div class="card rows">
+            <div class="row">
+              <span class="sline g"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">In This Bih'</div><div class="s">Chris Lorenzo &amp; Kah-Lo</div></div>
+              <span class="stamp">1:31 AM</span>
+            </div>
+            <div class="row">
+              <span class="sline a"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">palm of my hands (Odd Mob Remix)</div><div class="s">John Summit &amp; venbee</div></div>
+              <span class="stamp">1:26 AM</span>
+            </div>
+            <div class="row">
+              <span class="sline g"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">car crash</div><div class="s">jigitz</div></div>
+              <span class="stamp">1:19 AM</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; min-height:44px; border-top:.5px solid var(--line); font: var(--font-chip)/1.3 var(--sans); color: var(--dim);"><span style="color: var(--rail-unnamed); font-weight:700;">?</span> <span>1 unknown</span> <span style="color: var(--faint); font-size: 9px;">⌄</span></div>
+        </div>
+
+        <div class="dock">
+                    <div class="pair" style="min-height:44px; align-items:center;">
+            <span class="clip-pill" style="flex:0 1 auto; white-space:nowrap; padding:10px 12px;">◎ Pin the venue</span>
+            <span class="clip-pill" style="flex:0 1 auto; white-space:nowrap; padding:10px 12px;">＋ Invite</span>
+          </div>
+          <div class="pair">
+            <button class="btn raised">Pause</button>
+            <button class="btn outline">End</button>
+          </div>
+                  </div>
+
+        <div class="tabbar">
+          <span class="tab"><span class="glyph">♫</span>Library</span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+            Sets
+          </span>
+          <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+            Friends
+          </span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+            Profile
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="claims">
+      <li data-t="catch.c1"><b>It keeps going with the screen off.</b> Lock the phone, use other
+        apps — the set keeps running, and it says so on your lock screen. Film a
+        video and the camera takes the microphone, so the set parks itself and
+        picks back up when you come back.</li>
+      <li data-t="catch.c2"><b>There's a <em>Catch now</em> button on the lock screen.</b> Hear something
+        you need the name of, press it without unlocking, and about ten
+        seconds later it has an answer.</li>
+      <li data-t="catch.c3"><b>No signal is fine.</b>&nbsp;<span class="pro">Pro</span> It keeps collecting and names everything
+        the moment you're back online — <em>No service — still capturing</em>. Capture with no signal is part of Catchy Pro.</li>
+      <li data-t="catch.c4"><b>When it misses, it says so</b> — <em>Too muffled to name — try it out of your pocket</em>
+        — instead of pretending it heard nothing.</li>
+    </ul>
+  </section>
+
+    <section class="shot" id="review" data-slice="3">
+    <div class="shot-head">
+      <div class="ctx" data-t="review.ctx">step <b>2</b> · whenever you get to it</div>
+      <h2 data-t="review.h2">Settle the maybes in a minute.</h2>
+      <p data-t="review.p">The sure things are already in the playlist. For everything it was
+         only half-sure about, <strong>you hear the exact seconds your phone
+         caught</strong> and keep it or drop it — or hit
+         <em>Keep all</em> and be done.
+         Moments it couldn't name are tucked into
+         <em>Unknown</em> at the bottom,
+         honestly labelled, with the clip kept in case you want to hunt the ID
+         later.</p>
+    </div>
+    <div class="stage">
+      <div class="phone" lang="en">
+        <div class="statusbar"><span>11:06</span><span class="right">◧ 96%</span></div>
+        <div class="screen with-tabs">
+
+          <div class="navbar">
+            <span class="back">‹</span>
+            <span class="title">Review</span>
+            <span class="more">⋯</span>
+          </div>
+
+                    <div class="lockup">
+            <span class="state owed">Needs review</span>
+            <h3>Saturday</h3>
+            <div class="venue">Public Records</div>
+            <div class="meta"><span>Jul 18</span></div>
+                        <div class="meta" style="margin-top:6px; opacity:.5;">☆</div>
+          </div>
+                    <div class="statband four">
+            <div><div class="k"><span class="eyeb">Length</span></div><div class="v">3h 50<small>m</small></div></div>
+            <div><div class="k"><span class="sline g sm"></span><span class="eyeb">Confident</span></div><div class="v">29</div></div>
+            <div><div class="k"><span class="sline a sm"></span><span class="eyeb">Needs review</span></div><div class="v">6</div></div>
+            <div><div class="k"><span class="sline u sm"></span><span class="eyeb">Unknown</span></div><div class="v">3</div></div>
+          </div>
+
+          <div class="timeline">
+            <div class="bar">
+              <div class="seg g" style="flex:5"></div><div class="seg g" style="flex:3"></div>
+              <div class="seg a" style="flex:1"></div><div class="seg g" style="flex:6"></div>
+              <div class="seg q" style="flex:1"></div><div class="seg g" style="flex:4"></div>
+              <div class="seg u" style="flex:1"></div><div class="seg g" style="flex:5"></div>
+              <div class="seg a" style="flex:1"></div><div class="seg g" style="flex:3"></div>
+            </div>
+            <div class="ticks"><span>10:20 pm</span><span>2:10 am</span></div>
+          </div>
+
+          <div style="margin-top:var(--space-l);">
+            <button class="btn">Finish review ✓</button>
+          </div>
+
+                    <div class="section-label band">
+            <span class="sline a"></span>
+            <span class="lab">Needs review</span>
+            <span class="count">6</span>
+            <span class="act plain">
+              <span>Keep all</span>
+              <span>Skip all</span>
+            </span>
+          </div>
+
+          <div class="card rows">
+            <div class="row">
+              <span class="sline a"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">car crash</div><div class="s">jigitz</div></div>
+              <div class="trail">
+                <div class="tr1"><span class="stamp">1:19 AM</span></div>
+                <div class="tr2"><span class="skip">Skip</span><span class="keep">Keep</span></div>
+              </div>
+            </div>
+                        <div class="cliprow" style="padding-left:24px; gap:10px;">
+              <span class="clip-pill" style="white-space:nowrap; padding:11px 6px;">▶ Your clip</span>
+              <span class="clip-pill" style="white-space:nowrap; padding:11px 6px;">▶ Catchy's guess</span>
+            </div>
+            <div class="row">
+              <span class="sline a"></span>
+              <div class="art amber"></div>
+              <div class="meta"><div class="t">Pressure (Extended Mix)</div><div class="s">Kolter</div></div>
+              <div class="trail">
+                <div class="tr1"><span class="stamp">12:44 AM</span></div>
+                <div class="tr2"><span class="skip">Skip</span><span class="keep">Keep</span></div>
+              </div>
+            </div>
+                        <div class="row muted">
+              <span class="sline" style="background: var(--faint);"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">Wake Me Up</div><div class="s">Avicii</div></div>
+              <div class="trail">
+                <div class="tr1"><span class="stamp">11:58 PM</span></div>
+                <div class="tr2"><span class="undone">Skipped · Keep</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-label band">
+            <span class="sline g"></span>
+            <span class="lab">Confident</span>
+            <span class="count">29</span>
+          </div>
+          <div class="card rows">
+            <div class="row">
+              <span class="sline g"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">In This Bih'</div><div class="s">Chris Lorenzo &amp; Kah-Lo</div></div>
+              <span class="circ on">★</span><span class="stamp">1:31 AM</span>
+            </div>
+            <div class="row">
+              <span class="sline g"></span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">palm of my hands (Odd Mob Remix)</div><div class="s">John Summit &amp; venbee</div></div>
+              <span class="circ">☆</span><span class="stamp">12:58 AM</span>
+            </div>
+          </div>
+
+          <div class="section-label band">
+            <span class="sline u"></span>
+            <span class="lab">Unknown</span>
+            <span class="count">3</span>
+          </div>
+          <div class="card rows">
+            <div class="row" style="align-items:flex-start;">
+              <span class="sline u" style="margin-top:6px;"></span>
+              <div class="art q">?</div>
+              <div class="meta">
+                <div class="t" style="color: var(--dim);">Unknown</div>
+                <div class="s">clip · 1:34 AM</div>
+                <div style="display:flex; gap:var(--space-s); margin-top:10px;">
+                  <span class="clip-pill">▶ Your clip</span>
+                  <span class="clip-pill">Keep clip</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <span class="tab"><span class="glyph">♫</span>Library</span>
+          <span class="tab active">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+            Sets
+          </span>
+          <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+            Friends
+          </span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+            Profile
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="claims">
+      <li data-t="review.c1"><b>Nothing is thrown away quietly.</b> A skipped song stays on the
+        card, greyed out, and you can bring it back with one tap.</li>
+      <li data-t="review.c2"><b>It flags its own mistakes.</b> A one-off ID inside a song it
+        already knew is marked
+        <em>skipped by Catchy</em>
+        and left out — labelled, not hidden.</li>
+      <li data-t="review.c3"><b>Wrong song?</b> Tap the row to open it and tap
+        <em>Not this song?
+        Search instead</em> to put the right one in its place.</li>
+    </ul>
+  </section>
+
+    <section class="shot" id="playlist" data-slice="4">
+    <div class="shot-head">
+      <div class="ctx" data-t="playlist.ctx">step <b>3</b> · the set, kept</div>
+      <h2 data-t="playlist.h2">Everything that played, in order.</h2>
+      <p data-t="playlist.p">Each session becomes a set: the tracklist in order, a timeline you can
+         drag a finger across to see what was playing when, and the ⋯ menu
+         carrying the verbs as words — including
+         <em>send a set
+         or a playlist to your Apple Music library</em>, once the set is
+         reviewed. That one is part of Catchy Pro. Every song you keep shows up
+         in your library on its own, with the set it came from still attached.
+         The ★ is for the ones that made the set.</p>
+    </div>
+    <div class="stage">
+      <div class="phone" lang="en">
+        <div class="statusbar"><span>11:15</span><span class="right">◧ 94%</span></div>
+        <div class="screen with-tabs">
+
+          <div class="navbar">
+            <span class="back">‹</span><span class="title">Set</span><span class="more" style="color: var(--accent);">⋯</span>
+          </div>
+
+
+                    <div class="lockup">
+            <span class="state done">Reviewed</span>
+            <h3>Saturday</h3>
+            <div class="venue">Public Records</div>
+            <div class="meta">
+              <span>Jul 18</span>
+              <span style="color: var(--line);">|</span>
+              <span class="mstar">★ 4</span>
+            </div>
+          </div>
+                    <div class="prov" style="display:flex; align-items:center; gap:7px; margin-top:9px; font: var(--font-track-sub)/1.3 var(--sans); color: var(--dim);">
+            <span class="avatar h3" style="width:22px;height:22px;font-size:11px;">🎧</span>
+            <span class="avatar h4" style="width:22px;height:22px;font-size:11px;margin-left:-10px;">🐞</span>
+            <span>You &amp; @maddie</span>
+          </div>
+
+          <div class="statband">
+            <div><div class="k"><span class="eyeb">Length</span></div><div class="v">3h 50<small>m</small></div></div>
+            <div><div class="k"><span class="sline g sm"></span><span class="eyeb">Songs</span></div><div class="v">35</div></div>
+            <div><div class="k"><span class="sline u sm"></span><span class="eyeb">Unknown</span></div><div class="v">3</div></div>
+          </div>
+
+                              <div class="actmenu" style="top:60px; width:200px;">
+            <div class="r">Add a song<span>+</span></div>
+            <div class="r">Send playlist to Apple Music</div>
+            <div class="r">Send to friends<span>↑</span></div>
+          </div>
+
+                    <div class="timeline" style="position:relative; margin-top:calc(var(--space-l) + 52px);">
+            <div class="scrubchip">
+              <span class="sline g"></span>
+              <div><div class="t">In This Bih'</div><div class="s">Chris Lorenzo &amp; Kah-Lo · 1:31 am</div></div>
+            </div>
+            <div class="bar">
+              <div class="seg g" style="flex:5"></div><div class="seg g" style="flex:3"></div>
+              <div class="seg a" style="flex:1"></div><div class="seg g" style="flex:6; box-shadow: inset 0 0 0 40px rgba(255,255,255,.22);"></div>
+              <div class="seg q" style="flex:1"></div><div class="seg g" style="flex:4"></div>
+              <div class="seg u" style="flex:1"></div><div class="seg g" style="flex:5"></div>
+              <div class="seg a" style="flex:1"></div><div class="seg g" style="flex:3"></div>
+            </div>
+            <div class="ticks"><span>10:20 pm</span><span>2:10 am</span></div>
+          </div>
+
+                    <div class="section-label band">
+            <span class="sline g"></span>
+            <span class="lab">Songs</span>
+            <span class="count">35</span>
+            <span class="act plain" style="color: var(--faint);">⌃</span>
+          </div>
+          <div class="card rows">
+            <div class="row">
+              <span class="idx">1</span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">Wake Me Up</div><div class="s">Avicii</div></div>
+              <span class="circ on">★</span><span class="stamp">11:58 PM</span>
+            </div>
+            <div class="row">
+              <span class="idx">2</span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">palm of my hands (Odd Mob Remix)</div><div class="s">John Summit &amp; venbee</div></div>
+              <span class="circ">☆</span><span class="stamp">12:58 AM</span>
+            </div>
+            <div class="row">
+              <span class="idx">3</span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">car crash</div><div class="s">jigitz</div></div>
+              <span class="circ">☆</span><span class="stamp">1:19 AM</span>
+            </div>
+            <div class="row">
+              <span class="idx">4</span>
+              <div class="art"></div>
+              <div class="meta"><div class="t">In This Bih'</div><div class="s">Chris Lorenzo &amp; Kah-Lo</div></div>
+              <span class="circ on">★</span><span class="stamp">1:31 AM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <span class="tab"><span class="glyph">♫</span>Library</span>
+          <span class="tab active">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+            Sets
+          </span>
+          <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+            Friends
+          </span>
+          <span class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+            Profile
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="claims">
+      <li data-t="playlist.c1"><b>Apple Music export, and it's yours.</b>
+        <em>Send a set or a playlist to your Apple Music library.</em>
+        Catchy asks for permission once, and it needs an Apple Music
+        subscription on the phone. It's part of Catchy Pro.</li>
+      <li data-t="playlist.c2"><b>Spotify is one tap, not one more account.</b> Any song or artist
+        opens in Spotify — nothing to connect, nothing to sign in to.</li>
+      <li data-t="playlist.c3"><b>✦ Insights — the story behind the song.</b>&nbsp;<span class="pro">Pro</span> Tap anything you
+        caught and Catchy tells you
+        <em>the artist, the record, what to hear next</em>.
+        Three <span>free every month</span>; no limit with
+        <b>Catchy Pro</b>.</li>
+      <li data-t="playlist.c4"><b>Drag along the timeline</b> and a chip follows your finger naming
+        whatever was playing at that minute. Tap the bar instead and the list
+        opens and jumps to that song.</li>
+      <li data-t="playlist.c5"><b>Add or remove a song</b> at any point — while the set is still
+        running, or months later. Wrong name? That gets settled in review (step 2).</li>
+    </ul>
+  </section>
+
+    <section class="shot" id="share" data-slice="5">
+    <div class="shot-head">
+      <div class="ctx" data-t="share.ctx">step <b>4</b> · for the group chat</div>
+      <h2 data-t="share.h2">Proof you were there.</h2>
+      <p data-t="share.p">Every set renders a card — the venue, the length, the timeline of what
+         played, your rating, and how many moments stayed a mystery.
+         <strong>Send the card, or send the link</strong> — the link opens the
+         whole set for anyone, no app and no account. The card even prints the
+         address, so a screenshot is still a doorway. Like a Strava run, but
+         for the music.</p>
+    </div>
+
+    <div class="cardframe" style="max-width: 520px;">
+      <div class="sharecard" lang="en">
+        <div class="head">
+          <span><svg class="brandlogo" role="img" aria-label="Catchy" viewBox="0 0 2389.734 553.490"><use href="#catchy-lockup"/></svg></span>
+                    <span class="when">Jul 18–19, 2026</span>
+        </div>
+                <div class="title" style="line-height:1.08;">Public Records</div>
+        <div class="counts" style="line-height:1.2;">3h 50m · 35 songs · 3 still unknown</div>
+                <div style="font-size:3cqw; line-height:1; letter-spacing:.35cqw; color: var(--star); margin-top:.6cqw; flex-shrink:0;">★★★★☆</div>
+        <div class="bar" style="flex-shrink:0;">
+          <div class="sc-g" style="flex:5"></div><div class="sc-g" style="flex:3"></div>
+          <div class="sc-a" style="flex:1"></div><div class="sc-g" style="flex:6"></div>
+          <div class="sc-q" style="flex:1"></div><div class="sc-g" style="flex:4"></div>
+          <div class="sc-u" style="flex:1"></div><div class="sc-g" style="flex:5"></div>
+          <div class="sc-a" style="flex:1"></div><div class="sc-g" style="flex:3"></div>
+        </div>
+        <div class="clocks" style="line-height:1.2;"><span>10:20pm</span><span>2:10am</span></div>
+                <div class="tracks" style="line-height:1.2; flex-shrink:0;">♪ Wake Me Up · palm of my hands (Odd Mob Remix) · car crash · In This Bih' · Pressure (Extended Mix) · Sweet Harmony · Losing It · Bad Habit…</div>
+                <div style="font: 600 2.08cqw/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); margin-top:.6cqw; flex-shrink:0; white-space:nowrap;">share.joincatchy.com/s/7f2k9</div>
+      </div>
+    </div>
+
+    <ul class="claims">
+      <li data-t="share.c1"><b>Three ways out</b> — <em>share the card</em>,
+        <em>share the link</em>, or straight to
+        an Instagram story.</li>
+      <li data-t="share.c2"><b>It survives midnight.</b> A set that runs past 12 belongs to the
+        day it started on — in your library, in the list, in the name. The card
+        names both dates, so nobody has to guess which set it was.</li>
+      <li data-t="share.c3"><b>The card is made on your phone</b>, and it goes nowhere until you
+        send it.</li>
+    </ul>
+  </section>
+
+    <section class="shot" id="friends" data-slice="6">
+    <div class="shot-head">
+      <div class="ctx" data-t="friends.ctx"><b>with the people who were there</b> · in the app today</div>
+      <h2 data-t="friends.h2">Sets are better shared.</h2>
+      <p data-t="friends.p">Add friends by <strong>@handle</strong> or a link, and a set stops being
+         just yours. Friends see what you caught, react and comment on it, and
+         a set you were both at names the people who were there.
+         <strong>Anyone you send the link to can open the whole set</strong> —
+         no app, no account.</p>
+    </div>
+    <div class="stage duo">
+      <div class="pane">
+        <div class="pane-tag" data-t="friends.tag.tab">the friends tab</div>
+        <div class="phone" lang="en">
+          <div class="statusbar"><span>6:20</span><span class="right">◧ 84%</span></div>
+          <div class="screen with-tabs">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px;">
+              <div class="t-hlarge">Friends</div>
+              <div style="display:flex; align-items:center; gap:var(--space-l); color: var(--dim); font-size:17px;">
+                <span>◔</span><span style="color: var(--accent);">+</span>
+              </div>
+            </div>
+
+            <div class="section-label"><span class="lab">Out now</span></div>
+            <div class="card rows">
+              <div class="row">
+                <span class="avatar h2">🐢</span>
+                <div class="meta">
+                  <div class="t">Dana</div>
+                  <div class="s">@dana · <span style="color: var(--confident);">You're in ✓</span></div>
+                </div>
+                <span class="eyeb" style="color: var(--confident);">Out now</span>
+              </div>
+            </div>
+
+            <div class="section-label"><span class="lab">Friends</span><span class="count">7</span></div>
+            <div class="card rows">
+              <div class="row">
+                <span class="avatar h4">🐞</span>
+                <div class="meta"><div class="t">Marcus</div><div class="s">@maddie</div></div>
+                <span class="t-time">›</span>
+              </div>
+              <div class="row">
+                <span class="avatar h1">🐟</span>
+                <div class="meta"><div class="t">@pato</div><div class="s">since Jul</div></div>
+                <span class="t-time">›</span>
+              </div>
+            </div>
+
+                        <div class="section-label"><span class="lab">This week</span></div>
+            <div class="lockup" style="margin-top:0; padding-right:0;">
+              <h3 style="font: var(--font-h-medium)/1.1 var(--sans); letter-spacing:-.02em; text-transform:none;">Knockdown Center</h3>
+              <div class="meta" style="gap:9px;">
+                <span class="yin"><span class="sline p chip"></span><span>Joined</span></span>
+                <span>Fri · 2h 12m · 31 songs</span>
+              </div>
+            </div>
+            <div class="timeline" style="margin-top:10px;">
+              <div class="bar" style="height:9px;">
+                <div class="seg g" style="flex:6"></div><div class="seg a" style="flex:1"></div>
+                <div class="seg g" style="flex:5"></div><div class="seg u" style="flex:1"></div>
+                <div class="seg g" style="flex:7"></div><div class="seg q" style="flex:1"></div>
+                <div class="seg g" style="flex:4"></div>
+              </div>
+            </div>
+            <div class="statband" style="margin-top:10px;">
+              <div><div class="k"><span class="eyeb">Songs</span></div><div class="v">31</div></div>
+              <div><div class="k"><span class="eyeb">Length</span></div><div class="v">2h 12<small>m</small></div></div>
+              <div><div class="k"><span class="eyeb">Rated</span></div><div class="v" style="color: var(--star); font-size:16px;">★★★★☆</div></div>
+            </div>
+            <div class="row" style="padding-top:var(--space-m);">
+              <span class="avatar h3" style="width:20px;height:20px;font-size:10px;">🎧</span>
+              <div class="meta"><div class="s"><b style="color: var(--text);">@maddie</b> reacted 🔥</div></div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <span class="tab"><span class="glyph">♫</span>Library</span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+              Sets
+            </span>
+            <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+            <span class="tab active">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+              Friends
+            </span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+              Profile
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-tag" data-t="friends.tag.bell">the bell</div>
+        <div class="phone" lang="en">
+          <div class="statusbar"><span>6:21</span><span class="right">◧ 84%</span></div>
+          <div class="screen with-tabs">
+                        <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; opacity:.28;">
+              <div class="t-hlarge">Friends</div>
+              <div style="display:flex; align-items:center; gap:var(--space-l); color: var(--accent); font-size:17px;">
+                <span>◔</span><span>+</span>
+              </div>
+            </div>
+            <div style="border-top:.5px solid var(--line); margin-top:var(--space-l); padding-top:var(--space-m);">
+              <div style="width:36px; height:5px; border-radius:3px; background: var(--surface-raised); margin:0 auto var(--space-m);"></div>
+              <div class="t-hmedium">Activity</div>
+              <div class="t-sub">From your friends</div>
+            </div>
+
+            <div class="section-label"><span class="lab">Today</span></div>
+            <div>
+              <div class="brow">
+                <span class="sline p mk"></span>
+                <span class="avatar h1">🐟</span>
+                <div class="m">
+                  <div class="l"><b>@pato</b><span> commented</span> on <b>Warehouse marathon</b></div>
+                  <div class="q">this whole run was unreal, the last half hour especially</div>
+                </div>
+                <span class="clk">11:48</span>
+              </div>
+              <div class="brow">
+                <span class="sline p mk"></span>
+                <span class="avatar h2">🐕</span>
+                <div class="m">
+                  <div class="l"><b>@nachito</b> <span>wants to be friends</span></div>
+                  <div class="verbs"><span>Accept</span><span class="quiet">Not now</span></div>
+                </div>
+                <span class="clk">10:02</span>
+              </div>
+              <div class="brow">
+                <span class="avatar h3">🎧</span>
+                <div class="m">
+                  <div class="l"><b>@maddie</b> reacted 🔥 to <b>Knockdown Center</b><span> — and others</span></div>
+                </div>
+                <span class="clk">9:15</span>
+              </div>
+            </div>
+
+            <div class="section-label"><span class="lab">Earlier</span></div>
+            <div>
+              <div class="brow">
+                <span class="avatar h4">🐞</span>
+                <div class="m">
+                  <div class="l"><b>@marcus</b> shared <b>Knockdown Center</b></div>
+                  <div class="l" style="color: var(--confident); font: var(--font-track-sub)/1.3 var(--sans); margin-top:3px;">You're in — find it in your Sets</div>
+                </div>
+                <span class="clk">Fri</span>
+              </div>
+              <div class="brow">
+                <span class="avatar h1">🐟</span>
+                <div class="m">
+                  <div class="l"><b>@pato</b> wants to be friends, from your link</div>
+                  <div class="verbs"><span>Accept</span><span class="quiet">Not now</span></div>
+                </div>
+                <span class="clk">Thu</span>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <span class="tab"><span class="glyph">♫</span>Library</span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+              Sets
+            </span>
+            <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+            <span class="tab active">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+              Friends
+            </span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+              Profile
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="stage-note" data-t="friends.note">Both of these are the app as it ships. The Friends tab is where people
+      arrive and where their sets land; the bell is what they did with yours.</p>
+
+    <ul class="claims">
+      <li data-t="friends.c1"><b>Add a friend by @handle or by link.</b> Search a username and
+        tap <em>Add friend</em>, or
+        send a link — whoever opens it can ask from there.</li>
+      <li data-t="friends.c2"><b>Who was there is part of the set.</b> Add the people you're with —
+        from the live screen while it's running
+        (<em>Who's with you?</em>) or from the
+        set afterwards (<em>Who was there?</em>).
+        They get the set <em>as it's caught</em>,
+        and their copy wears <em>Joined</em>.</li>
+      <li data-t="friends.c3"><b>A finished set goes to your friends on its own</b> — the tracklist,
+        the times, and what you called it. There's a
+        switch for it, and any single set can be un-shared from its own ⋯ menu
+        (<em>Stop sharing with friends</em>).
+        Unshare sticks: it goes from their app, and it stays gone.</li>
+      <li data-t="friends.c4"><b>Reactions and comments, and a bell that says who.</b>
+        <em>Activity</em> groups what happened into
+        <em>Today</em> and
+        <em>Earlier</em>, each row wearing the face of the person
+        who did it. Names, never a count.</li>
+      <li data-t="friends.c5"><b>A link anyone can open.</b> A shared set is a page at
+        <em>share.joincatchy.com</em> — the tracklist, the timeline, the stars you gave it — and
+        <em>anyone
+        with this link can see it</em>, no app and no account. Revoke it and
+        <em>the page goes dark</em>.</li>
+    </ul>
+  </section>
+
+    <section class="shot" id="you" data-slice="7">
+    <div class="shot-head">
+      <div class="ctx" data-t="you.ctx"><b>anytime</b> · you</div>
+      <h2 data-t="you.h2">No bio. Your stats are the profile.</h2>
+      <p data-t="you.p">Sets, songs, hours caught, favorite songs — accumulating on their own
+         while you listen. It is one page: <strong>what a friend sees, with your
+         settings under it</strong>. The ⋯ menu shares the numbers as a card when
+         one of them starts to look ridiculous.</p>
+    </div>
+    <div class="stage duo">
+      <div class="pane">
+        <div class="pane-tag" data-t="you.tag.profile">your profile</div>
+        <div class="phone" lang="en">
+          <div class="statusbar"><span>6:21</span><span class="right">◧ 84%</span></div>
+          <div class="screen with-tabs">
+            <div class="navbar">
+              <span class="title" style="text-align:left;">Profile</span>
+              <span class="more" style="color: var(--text);" aria-label="Settings">⚙︎</span>
+            </div>
+
+            
+            <div style="display:flex; align-items:center; gap:var(--space-l); margin-top:var(--space-m);">
+              <div style="position:relative; flex-shrink:0;">
+                <span class="avatar h3" style="width:72px;height:72px;font-size:30px;">🎸</span>
+                <span style="position:absolute; right:-2px; bottom:-2px; width:22px; height:22px; border-radius:99px;
+                             background: var(--bg); border:1px solid var(--line); display:grid; place-items:center;
+                             font-size:11px; color: var(--dim);">✎</span>
+              </div>
+              <div>
+                <div style="font: var(--font-display-person-name)/1 var(--sans); letter-spacing:-.01em;">@nacho</div>
+                <div class="t-sub" style="color: var(--accent); margin-top:6px; display:inline-flex; align-items:center; gap:5px;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>nachobassi</div>
+              </div>
+            </div>
+            
+                        <div class="statband four">
+              <div><div class="k"><span class="eyeb">Sets</span></div><div class="v">12</div></div>
+              <div><div class="k"><span class="eyeb">Songs caught</span></div><div class="v">214</div></div>
+              <div><div class="k"><span class="eyeb">Hours</span></div><div class="v">41</div></div>
+              <div><div class="k"><span class="eyeb">Favorites</span></div><div class="v">27</div></div>
+            </div>
+
+            <div class="section-label"><span class="lab">Pinned</span></div>
+            <div class="card rows">
+              <div class="row">
+                <div class="art"></div>
+                <div class="meta"><div class="t">Public Records</div><div class="s">Sat, Jul 18 · 3h 50m · 35 songs</div></div>
+                <span class="t-time">Unpin</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="tabbar">
+            <span class="tab"><span class="glyph">♫</span>Library</span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+              Sets
+            </span>
+            <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+              Friends
+            </span>
+            <span class="tab active">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+              Profile
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-tag" data-t="you.tag.settings">settings</div>
+        <div class="phone" lang="en">
+          <div class="statusbar"><span>6:22</span><span class="right">◧ 84%</span></div>
+          <div class="screen with-tabs">
+            <div class="navbar">
+              <span class="back">‹</span><span class="title">Settings</span><span class="more"></span>
+            </div>
+
+                        <div class="section-label"><span class="lab">Your sets</span></div>
+            <div>
+              <div class="door">
+                <span class="g">∿</span>
+                <span class="w">Review &amp; clips</span>
+                <span class="chev">›</span>
+              </div>
+              <div class="door">
+                <span class="g">◔</span>
+                <span class="w">Notifications</span>
+                <span class="chev">›</span>
+              </div>
+            </div>
+
+            <div class="section-label"><span class="lab">The app</span></div>
+            <div>
+              <div class="door">
+                <span class="g">♪</span>
+                <span class="w">Apple Music</span>
+                <span class="val">Not linked</span>
+                <span class="chev">›</span>
+              </div>
+              <div class="door">
+                <span class="g">▯</span>
+                <span class="w">Transfer to a new phone</span>
+                <span class="chev">›</span>
+              </div>
+              <div class="door">
+                <span class="g">◐</span>
+                <span class="w">Privacy &amp; data</span>
+                <span class="chev">›</span>
+              </div>
+            </div>
+
+            <div class="section-label"><span class="lab">Help</span></div>
+            <div>
+              <div class="door">
+                <span class="g">?</span>
+                <span class="w">Questions</span>
+                <span class="chev">›</span>
+              </div>
+              <div class="door">
+                <span class="g">✉</span>
+                <span class="w">Send feedback</span>
+                <span class="chev">›</span>
+              </div>
+              <div class="door">
+                <span class="g">▷</span>
+                <span class="w">Replay the intro</span>
+                <span class="chev">›</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <span class="tab"><span class="glyph">♫</span>Library</span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M6.5 7.5h11M9 4.8h6"/></svg>
+              Sets
+            </span>
+            <span class="tab catch"><span class="puck"><span></span></span>Catch</span>
+            <span class="tab">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3 2.9-4.7 5.6-4.7s5 1.7 5.6 4.7"/><circle cx="17.3" cy="8.6" r="2.6"/><path d="M16 14.7c2.3-.2 4.2 1.4 4.7 4.1"/></svg>
+              Friends
+            </span>
+            <span class="tab active">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19a6.6 6.6 0 0 1 12.2 0"/></svg>
+              Profile
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cardframe" style="max-width: 360px; margin-top: 26px;">
+      <div class="statcard" lang="en">
+        <div class="head">
+          <span><svg class="brandlogo" role="img" aria-label="Catchy" viewBox="0 0 2389.734 553.490"><use href="#catchy-lockup"/></svg></span>
+          <span class="since">since May 2026</span>
+        </div>
+        <div class="body">
+                    <div class="tiles">
+            <div class="tile"><b>12</b><span>Sets</span></div>
+            <div class="tile"><b>214</b><span>Songs caught</span></div>
+            <div class="tile"><b>41</b><span>Hours</span></div>
+            <div class="tile"><b>27</b><span>Favorites</span></div>
+          </div>
+          <div class="mosaic">
+            <i><em class="sc-g" style="height:38%"></em><em class="sc-a" style="height:9%"></em><em class="sc-g" style="height:22%"></em></i>
+            <i><em class="sc-g" style="height:26%"></em><em class="sc-u" style="height:7%"></em><em class="sc-g" style="height:31%"></em></i>
+            <i><em class="sc-g" style="height:44%"></em><em class="sc-q" style="height:8%"></em><em class="sc-g" style="height:18%"></em></i>
+            <i><em class="sc-g" style="height:20%"></em><em class="sc-a" style="height:11%"></em><em class="sc-g" style="height:29%"></em></i>
+            <i><em class="sc-g" style="height:33%"></em><em class="sc-g" style="height:24%"></em></i>
+            <i><em class="sc-g" style="height:47%"></em><em class="sc-u" style="height:6%"></em><em class="sc-g" style="height:14%"></em></i>
+          </div>
+        </div>
+        <div class="foot">Live music captured</div>
+      </div>
+    </div>
+
+        <div class="shot-head" id="pro" style="margin-top:52px; scroll-margin-top:24px;">
+      <div class="ctx" data-t="pro.ctx"><b>Catchy Pro</b> · the paid tier</div>
+      <h2 data-t="pro.h2">Small, and it says so.</h2>
+      <p data-t="pro.p">The app is free and stays free. <strong>Catchy Pro</strong> is one
+         subscription on top of it — Insights, Apple Music export, and capture
+         with no signal — from the App Store, starting with a free trial.</p>
+    </div>
+    <ul class="claims">
+      <li data-t="pro.c1"><b>What's free is free for good.</b>
+        <em>Capturing a set, reviewing it and sharing it stay free. Always.</em>
+        So are your library, your stats, your friends, the cards and the pages
+        you share — and recognition is never behind the tier.</li>
+      <li data-t="pro.c2"><b>✦ Insights, on any song you caught.</b>&nbsp;<span class="pro">Pro</span>
+        <em>The story behind any song: the artist, the record, what to hear next.</em>
+        Three are <span>free every month</span> without Pro;
+        the counter only shows up once you've spent the first one.</li>
+      <li data-t="pro.c3"><b>Apple Music export.</b>&nbsp;<span class="pro">Pro</span>
+        <em>Send a set or a playlist to your Apple Music library.</em>
+        Permission is asked once, and it needs an Apple Music subscription on
+        the phone.</li>
+      <li data-t="pro.c5"><b>Capture with no signal.</b>&nbsp;<span class="pro">Pro</span>
+        In a basement with no service, the stretches it couldn't identify wait
+        on your phone and get their names the moment you're back online.</li>
+      <li data-t="pro.c4"><b>It's a subscription, bought from the App Store.</b> It starts with
+        a free trial, it renews until you cancel, and you manage or cancel it
+        in your Apple account settings — the price is whatever the App Store
+        shows you there.</li>
+    </ul>
+  </section>
+
+    <section class="privacy" id="privacy" data-slice="7">
+    <div class="card">
+      <h2 data-t="privacy.h2">It listens. Here is exactly what it keeps.</h2>
+      <p class="sub" data-t="privacy.sub">An app that holds a microphone open for hours owes you a
+        straight answer about where the sound goes.</p>
+      <ul class="claims" style="margin:0 auto;">
+        <li data-t="privacy.c1"><b>The sound itself never leaves.</b> Your phone turns what it
+          hears into a fingerprint on the device and sends only that — never
+          the audio — to Apple's Shazam service to be matched. The audio it
+          fingerprinted is dropped on the spot.</li>
+        <li data-t="privacy.c2"><b>Audio is kept only where you'll be asked to judge it</b> — one
+          short clip for each song it was unsure about, and each moment it
+          couldn't name. They stay on your phone, delete themselves when you
+          finish reviewing the set (or after 30 days if you never do), and
+          leave the device only if you deliberately share one. The one
+          exception is a clip you tap <em>Keep clip</em> on: that one is yours
+          until you delete it.</li>
+        <li data-t="privacy.c3"><b>When a match can't be made right then</b> — no signal, or the
+          service not answering — that stretch of audio waits on the phone
+          until it can be identified, and is deleted the moment it is. That's
+          the price of not losing it.</li>
+        <li data-t="privacy.c4"><b>An account is real, and it's for friends.</b> Capturing,
+          reviewing and your library need no sign-up and no password,
+          and opening a set someone shares with you needs nothing at all.
+          Signing in (Apple or Google) is what backs your friend code, your
+          friends list and your share links, so they survive a new phone — and
+          adding a friend asks for it, and so does pasting a link to a set, except the
+          month's free set from a YouTube link. Signing in picks
+          your @username too — the server holds it, it's how friends find
+          you, and you can change it later (once every 30 days) — along with a display name if
+          you add one, and a profile carrying your counters, the disc you
+          chose and your Instagram handle if you added one, all of which you
+          can switch off. Once you have friends, a finished set goes to them
+          unless you switch that off, and any set can be unshared. Your audio
+          never leaves either way.</li>
+        <li data-t="privacy.c5"><b>No analytics SDK, no tracking, no trail of where you go.</b>
+          The only time Catchy uses your location is when you tap <em>Pin the venue</em>, once
+          per set, to save where the set was. Your exact coordinates are never sent
+          to Catchy; like the rest of the app's data, they are part of your phone's
+          backup if you keep one. What travels is the venue's name and an approximate
+          location — a map cell about 150 m across — and only where the set itself
+          goes: with a set you share, or to a friend you let join you. The cell is
+          there so that phones at the same show can be joined into one shared record
+          of it, whether or not their owners are friends. Nothing else about where
+          you are is ever sent to Catchy. Our server does
+          the connecting — friend links, invitations, the pages you share — and
+          never sees your audio, or a name you gave a set you didn't share (a
+          private set sends only the diagnostics and usage data below, as
+          catalog identifiers, counts and times — and an Insights question when you
+          ask one; a set made from a link you paste, or a recording you add to
+          one, also sends that link, and the title and artist of a song Apple
+          Music has no exact match for, to look it up on SoundCloud).</li>
+        <li data-t="privacy.c6"><b>Diagnostics and usage data, each with its own switch.</b>
+          After a set ends, again after it is reviewed, and again if its
+          numbers change, the app sends capture diagnostics: counters about
+          the capture and each hour of it, one row per song with what you did
+          with it in review, and every recognition window — catalog
+          identifiers and numbers, plus your device model and iOS version. A
+          small start record leaves when the microphone starts, and a device
+          summary once a day. While you use it, the app sends usage data: what
+          you do in it, as counts and times, with the app build and your
+          device model and iOS version. Never audio, never a recording, never song titles, set names
+          or anything you typed. Both exist to fix problems and make the app
+          better. Switching either off
+          (<span>Share usage data</span>
+          is the second) deletes what it sent; deleting a set deletes that
+          set's rows.</li>
+        <li data-t="privacy.c7"><b>Ask about an artist, and that one question leaves the phone.</b>
+          Open a song's card and Catchy starts the
+          <span>Insights</span>
+          lookup so the answer is ready if you tap: the song's title and
+          artist go to our server, and the artist's name to MusicBrainz, the
+          public music encyclopedia, to make sure it's the right one. Any
+          set, shared or private — it's you asking about an artist, not the
+          set reporting itself, and nothing else about the set goes
+          along.</li>
+      </ul>
+      <p class="more"><a href="privacy.html" data-t="privacy.more">The full privacy policy →</a></p>
+    </div>
+  </section>
+
+  <section class="close" data-slice="7">
+    <h2 data-t="close.h2">Try it on the next one.</h2>
+    <p data-t="close.p">It's in friends-and-family alpha right now — the app opens on the line
+      <em>&ldquo;Every set becomes a playlist.&rdquo;</em> and the fastest way to
+      make that true is to use it and tell us what broke.</p>
+    <p style="margin-top:22px;">
+      <a class="cta" href="https://testflight.apple.com/join/hEEk8fKf" data-t="cta">Join Catchy →</a>
+    </p>
+    <p class="cta-note" data-t="cta.note">iPhone · iOS 18 or newer · nothing to sign up for</p>
+  </section>
+
+  <footer data-slice="7">
+    <span class="wordmark"><svg class="brandlogo" role="img" aria-label="Catchy" viewBox="0 0 2389.734 553.490"><use href="#catchy-lockup"/></svg></span>
+    <span data-t="footer.made">Made with ♥ by Ignacio.</span><br>
+    <span>© 2026 Al Tiro LLC</span><br>
+    <span data-t="footer.example">Names, places, song titles, artwork and times on these screens are example data.</span><br>
+    <span data-t="footer.applang" class="applang" hidden>The app itself is in English for now.</span>
+    <span lang="en">By using this page you agree to the Terms of Service.</span><br>
+    <a href="terms.html" lang="en">Terms of Service</a> · <a href="privacy.html" lang="en">Privacy Policy</a>
+  </footer>
+
+</div>
+
+<script>
+  // #s1…#s7 renders a single slice on its own — handy for screenshots.
+  const m = location.hash.match(/^#s(\d)$/);
+  if (m) {
+    document.querySelectorAll('[data-slice]').forEach(el => {
+      if (el.dataset.slice !== m[1]) el.remove();
+    });
+    document.body.style.paddingBottom = '40px';
+  }
+</script>
+
+<script>
+// ---------------------------------------------------------------- language
+// English lives in the markup, so the page is right with JS off and right for
+// crawlers. Spanish is a lookup applied over it. The phone screens are
+// deliberately NOT translated: the app ships in English, and a translated
+// screenshot would promise a Spanish app that doesn't exist.
+const ES = {
+  'hero.eyebrow': 'alfa para amigos y familia · en TestFlight',
+  'hero.h1': 'Descubre cada canción que sonó.',
+  'hero.lede': 'Venga la música de donde venga — un DJ, un bar, una fiesta, el aux de alguien más — abre <strong>Catchy</strong> cuando empieza la música. Se queda escuchando contigo y va nombrando lo que oye, hora tras hora, y es honesta con lo que se le escapó. Después todo eso es tuyo: la lista de canciones, una línea de tiempo de lo que sonó, y una tarjeta para mandarles a tus amigos.',
+  'hero.versus': 'Captura <b>una canción</b>, o <b>el set entero</b>.',
+  'hero.pro': '<b>Capturar un set, revisarlo y compartirlo son gratis. Siempre.</b> <em lang=\'en\'>Capturing a set, reviewing it and sharing it stay free. Always.</em> Catchy Pro agrega Insights, exportar a Apple Music y capturar sin señal.',
+
+  'step1.t': 'Captura', 'step1.d': 'un toque cuando empieza la música',
+  'step2.t': 'Revisa',  'step2.d': 'resuelve las dudas cuando quieras',
+  'step3.t': 'El set', 'step3.d': 'el set entero, en orden',
+  'step4.t': 'Comparte', 'step4.d': 'una tarjeta del set, para el grupo',
+  'step.go': 'verlo →',
+
+  'more.friends': 'Amigos y sets compartidos',
+  'more.you': 'Tu perfil',
+  'more.pro': 'Qué agrega Pro',
+  'more.privacy': 'Qué guarda',
+  'cta': 'Únete a Catchy →',
+  'cta.note': 'iPhone · iOS 18 o superior · no hay que registrarse',
+
+  'catch.ctx': 'paso <b>1</b> · mientras suena la música',
+  'catch.h2': 'Inícialo una vez y después toca lo que importa.',
+  'catch.p': '<strong>Toca el disco para cualquier canción que no te quieras perder</strong> — esa es la que te contesta al toque, y funciona desde la pantalla bloqueada sin desbloquear. Mientras tanto, deja el celular donde pueda oír y va sumando lo que logra captar. Lo que no puede nombrar queda marcado igual, con el momento guardado, así no desaparece nada en silencio.',
+  'catch.c1': '<b>Sigue en marcha con la pantalla apagada.</b> Bloquea el celular, usa otras apps — el set sigue en marcha, y te lo dice en la pantalla bloqueada. Si grabas un video, la cámara se queda con el micrófono, así que el set se pausa solo y se reanuda cuando vuelves.',
+  'catch.c2': '<b>Hay un botón <em lang=\'en\'>Catch now</em> en la pantalla bloqueada.</b> Escuchas algo que necesitas identificar, lo presionas sin desbloquear, y unos diez segundos después tienes la respuesta.',
+  'catch.c3': '<b>Sin señal no pasa nada.</b>&nbsp;<span class="pro">Pro</span> Sigue juntando por su cuenta y nombra todo apenas vuelves a tener internet — <em lang=\'en\'>No service — still capturing</em>. Capturar sin señal es parte de Catchy Pro.',
+  'catch.c4': '<b>Cuando falla, lo dice</b> — <em lang=\'en\'>Too muffled to name — try it out of your pocket</em> — en vez de hacer como que no oyó nada.',
+
+  'review.ctx': 'paso <b>2</b> · cuando tengas un rato',
+  'review.h2': 'Resuelve las dudas en un minuto.',
+  'review.p': 'Lo seguro ya está en la playlist. Para todo lo que quedó a medias, <strong>escuchas los segundos exactos que capturó tu celular</strong> y lo dejas o lo sacas — o tocas <em lang=\'en\'>Keep all</em> y listo. Los momentos que no pudo nombrar quedan abajo en <em lang=\'en\'>Unknown</em>, etiquetados con honestidad, con el clip guardado por si quieres buscar el ID después.',
+  'review.c1': '<b>Nada se descarta en silencio.</b> Una canción descartada sigue en la tarjeta, apagada, y la recuperas con un toque.',
+  'review.c2': '<b>Marca sus propios errores.</b> Un ID suelto dentro de una canción que ya conocía queda marcado como <em lang=\'en\'>skipped by Catchy</em> y fuera de la playlist — etiquetado, no escondido.',
+  'review.c3': '<b>¿Canción equivocada?</b> Toca la fila para abrirla y toca <em lang=\'en\'>Not this song? Search instead</em> para poner la correcta en su lugar.',
+
+  'playlist.ctx': 'paso <b>3</b> · el set, guardado',
+  'playlist.h2': 'Todo lo que sonó, en orden.',
+  'playlist.p': 'Cada sesión se convierte en un set: la lista de canciones en orden, una línea de tiempo por la que puedes arrastrar el dedo para ver qué sonaba en cada momento, y el menú ⋯ que lleva los verbos como palabras — entre ellos mandar el set directo a tu propia biblioteca de Apple Music, cuando el set ya está revisado. Ese es parte de Catchy Pro. Cada canción que dejas queda sola en tu biblioteca, con el set del que salió todavía pegado. La ★ es para las que hicieron el set.',
+  'playlist.c1': '<b>Exportar a Apple Music, a tu propia biblioteca.</b> <em lang=\'en\'>Send a set or a playlist to your Apple Music library.</em> Catchy te pide permiso una vez, y necesita una suscripción a Apple Music en el celular. Es parte de Catchy Pro.',
+  'playlist.c2': '<b>Spotify es un toque, no una cuenta más.</b> Cualquier canción o artista se abre en Spotify — nada que conectar, nada donde iniciar sesión.',
+  'playlist.c3': '<b>✦ Insights — la historia detrás de la canción.</b>&nbsp;<span class="pro">Pro</span> Toca cualquier cosa que capturaste y Catchy te cuenta <em lang=\'en\'>the artist, the record, what to hear next</em> — quién es el artista, de dónde salió la canción y qué escuchar después. Tres <span>gratis al mes</span>; sin límite con <b>Catchy Pro</b>.',
+  'playlist.c4': '<b>Arrastra el dedo por la línea de tiempo</b> y una etiqueta te va diciendo qué sonaba en ese minuto. Si en vez de eso la tocas, la lista se abre y salta a esa canción.',
+  'playlist.c5': '<b>Agrega o quita una canción</b> en cualquier momento — mientras el set sigue en marcha, o meses después. ¿Nombre equivocado? Eso se arregla en la revisión (paso 2).',
+
+  'share.ctx': 'paso <b>4</b> · para el grupo',
+  'share.h2': 'La prueba de que estuviste.',
+  'share.p': 'Cada set genera una tarjeta — el lugar, la duración, la línea de tiempo de lo que sonó, tu calificación, y cuántos momentos quedaron sin resolver. <strong>Manda la tarjeta, o manda el link</strong> — el link abre el set entero para cualquiera, sin app y sin cuenta. La tarjeta hasta lleva la dirección impresa, así que una captura de pantalla también es una puerta. Como una carrera de Strava, pero de música.',
+  'share.c1': '<b>Tres formas de compartir</b> — <em lang=\'en\'>share the card</em>, <em lang=\'en\'>share the link</em>, o directo a una historia de Instagram.',
+  'share.c2': '<b>Sobrevive a la medianoche.</b> Un set que cruza las 12 sigue perteneciendo al día en que empezó — en tu biblioteca, en la lista, en el nombre. La tarjeta nombra las dos fechas, para que nadie tenga que adivinar qué set fue.',
+  'share.c3': '<b>La tarjeta se genera en tu celular</b>, y no va a ningún lado hasta que la mandas.',
+
+  'friends.ctx': '<b>con quienes estuvieron ahí</b> · en la app hoy',
+  'friends.h2': 'Los sets se disfrutan más en grupo.',
+  'friends.p': 'Agrega amigos por <strong>@usuario</strong> o con un link, y el set deja de ser solo tuyo. Tus amigos ven lo que capturaste, reaccionan y comentan, y un set en el que estuvieron los dos nombra a quienes estuvieron ahí. <strong>Cualquiera a quien le mandes el link puede abrir el set entero</strong> — sin app y sin cuenta.',
+  'friends.tag.tab': 'la pestaña de amigos',
+  'friends.tag.bell': 'la campana',
+  'friends.note': 'Las dos son la app como está hoy. En la pestaña de Amigos llega la gente y llegan sus sets; la campana es lo que hicieron con los tuyos.',
+  'friends.c1': '<b>Agrega a un amigo por @usuario o por link.</b> Busca un usuario y toca <em lang=\'en\'>Add friend</em>, o manda un link — quien lo abra puede pedirlo desde ahí.',
+  'friends.c2': `<b>Quién estuvo ahí es parte del set.</b> Agrega a la gente con la que estás — desde la pantalla en vivo mientras corre (<em lang='en'>Who's with you?</em>) o desde el set después (<em lang='en'>Who was there?</em>). Reciben el set <em lang='en'>as it's caught</em>, y su copia lleva <em lang='en'>Joined</em>.`,
+  'friends.c3': '<b>Un set terminado les llega solo a tus amigos</b> — la lista de canciones, los horarios, y el nombre que le pusiste. Hay un interruptor para eso, y cualquier set se puede dejar de compartir desde su propio menú ⋯ (<em lang=\'en\'>Stop sharing with friends</em>). Y se queda así: desaparece de su app, y no vuelve.',
+  'friends.c4': '<b>Reacciones y comentarios, y una campana que dice quién.</b> <em lang=\'en\'>Activity</em> agrupa lo que pasó en <em lang=\'en\'>Today</em> y <em lang=\'en\'>Earlier</em>, y cada fila lleva la cara de quien lo hizo. Nombres, nunca un número.',
+  'friends.c5': '<b>Un link que cualquiera puede abrir.</b> Un set compartido es una página en <em>share.joincatchy.com</em> — la lista de canciones, la línea de tiempo, las estrellas que le pusiste — y <em lang=\'en\'>anyone with this link can see it</em>, sin app y sin cuenta. Si lo revocas, <em lang=\'en\'>the page goes dark</em>.',
+  'you.tag.profile': 'tu perfil',
+  'you.tag.settings': 'ajustes',
+
+  'you.ctx': '<b>cuando quieras</b> · tú',
+  'you.h2': 'Sin biografía. Tus números son el perfil.',
+  'you.p': 'Sets, canciones, horas capturadas, canciones favoritas — se acumulan solos mientras escuchas. Es una sola página: <strong>lo que ve un amigo, con tus ajustes debajo</strong>. El menú ⋯ comparte los números como tarjeta cuando alguno empieza a dar risa.',
+
+  'pro.ctx': '<b>Catchy Pro</b> · el plan de pago',
+  'pro.h2': 'Chico, y lo dice.',
+  'pro.p': 'La app es gratis y sigue gratis. <strong>Catchy Pro</strong> es una suscripción encima de eso — Insights, exportar a Apple Music y capturar sin señal — se compra en la App Store y parte con una prueba gratis.',
+  'pro.c1': '<b>Lo que es gratis, es gratis para siempre.</b> <em lang=\'en\'>Capturing a set, reviewing it and sharing it stay free. Always.</em> Capturar un set, revisarlo y compartirlo son gratis, siempre. También tu biblioteca, tus números, tus amigos, las tarjetas y las páginas que compartes — y el reconocimiento nunca queda detrás del plan de pago.',
+  'pro.c2': '<b>✦ Insights, en cualquier canción que capturaste.</b>&nbsp;<span class="pro">Pro</span> <em lang=\'en\'>The story behind any song: the artist, the record, what to hear next.</em> Es la historia detrás del set: el artista, el disco, y para dónde seguir. Tres son <span>gratis al mes</span> sin Pro; el contador recién aparece cuando gastas la primera.',
+  'pro.c3': '<b>Exportar a Apple Music.</b>&nbsp;<span class="pro">Pro</span> <em lang=\'en\'>Send a set or a playlist to your Apple Music library.</em> Manda un set directo a tu propia biblioteca de Apple Music: te pide permiso una vez, y necesita una suscripción a Apple Music en el celular.',
+  'pro.c5': '<b>Capturar sin señal.</b>&nbsp;<span class="pro">Pro</span> En un subterráneo sin señal, los tramos que no pudo identificar esperan en tu celular y reciben su nombre apenas vuelves a tener internet.',
+  'pro.c4': '<b>Es una suscripción, se compra en la App Store.</b> Parte con una prueba gratis, se renueva hasta que la canceles, y la administras o la cancelas en los ajustes de tu cuenta de Apple — el precio es el que te muestre ahí la App Store.',
+
+  'privacy.h2': 'La app escucha. Esto es exactamente lo que guarda.',
+  'privacy.sub': 'Una app que tiene el micrófono abierto durante horas te debe una respuesta clara sobre a dónde va ese sonido.',
+  'privacy.c1': '<b>El sonido en sí nunca sale.</b> Tu celular convierte, ahí mismo en el dispositivo, lo que oye en una huella acústica y manda solo eso — nunca el audio — al servicio Shazam de Apple para identificarlo. El audio del que sacó la huella se descarta en el acto.',
+  'privacy.c2': '<b>Solo se guarda audio de lo que te vamos a pedir que decidas tú</b> — un clip corto por cada canción de la que no estuvo segura, y por cada momento que no pudo nombrar. Quedan en tu celular, se borran solos cuando terminas de revisar el set (o a los 30 días si nunca lo haces), y salen del dispositivo únicamente si tú decides compartir uno. La única excepción es un clip al que le tocas <em lang=\'en\'>Keep clip</em>: ese queda tuyo hasta que lo borres.',
+  'privacy.c3': '<b>Cuando no se puede identificar en el momento</b> — sin señal, o con el servicio caído — ese tramo de audio espera en el celular hasta que se pueda resolver, y se borra apenas se resuelve. Ese es el precio de no perderlo.',
+  'privacy.c4': '<b>La cuenta es real, y es para los amigos.</b> Capturar, revisar y tu biblioteca no requieren registro ni contraseña, y abrir un set que alguien comparte contigo no requiere nada. Iniciar sesión (Apple o Google) es lo que respalda tu código de amigo, tu lista de amigos y tus links compartidos, para que lleguen a un celular nuevo — y agregar a un amigo te la pide, igual que pegar el link de un set, salvo el set gratis del mes desde un link de YouTube. Al iniciar sesión también eliges tu @usuario — el servidor lo guarda, así te encuentran tus amigos, y puedes cambiarlo más adelante (una vez cada 30 días) — igual que el nombre visible si agregas uno, y un perfil con tus números, el disco que elegiste y tu @instagram si lo agregaste, todo lo cual puedes apagar. Cuando ya tienes amigos, un set terminado les llega salvo que lo desactives, y cualquier set se puede dejar de compartir. Tu audio no sale del celular en ningún caso.',
+  'privacy.c5': '<b>Sin SDK de analítica de terceros, sin rastreo, sin historial de por dónde andas.</b> La única vez que Catchy usa tu ubicación es cuando tocas <em lang=\'en\'>Pin the venue</em>, una vez por set, para guardar dónde fue ese set. Tus coordenadas exactas nunca se envían a Catchy; como el resto de los datos de la app, son parte del respaldo de tu celular si lo haces. Lo que viaja es el nombre del lugar y una ubicación aproximada — una celda del mapa de unos 150 m de lado — y solo por donde va el set mismo: con un set que compartes, o a un amigo al que dejas sumarse. La celda está para que los celulares que están en el mismo show puedan unirse en un mismo registro compartido de ese show, sean o no amigos sus dueños. Nada más sobre dónde estás se envía a Catchy. Nuestro servidor se encarga de conectar — los vínculos entre amigos, las invitaciones, las páginas que compartes — y nunca ve tu audio, ni el nombre que le pusiste a un set que no compartiste (de un set privado salen solo los diagnósticos y los datos de uso de abajo, como identificadores de catálogo, conteos y horas — y una pregunta de Insights cuando tú la haces; un set hecho con un link que pegas, o una grabación que le agregas a uno, también manda ese link, y el título y el artista de una canción para la que Apple Music no tiene una coincidencia exacta, para buscarla en SoundCloud).',
+  'privacy.c6': '<b>Diagnósticos y datos de uso, cada uno con su propio interruptor.</b> Cuando termina un set, de nuevo después de revisarlo y otra vez si cambian sus números, la app manda los diagnósticos de captura: contadores de la captura y de cada una de sus horas, una fila por canción con lo que hiciste con ella en la revisión, y cada ventana de reconocimiento — identificadores de catálogo y números, más el modelo de tu celular y su versión de iOS. Un pequeño registro de inicio sale cuando se abre el micrófono, y un resumen del dispositivo una vez al día. Mientras la usas, la app manda datos de uso: lo que haces en ella, como conteos y horas, con la versión de la app, el modelo de tu celular y su versión de iOS. Nunca audio, nunca una grabación, nunca títulos de canciones, nombres de sets ni nada que hayas escrito. Los dos están para arreglar problemas y mejorar la app. Si apagas cualquiera (<em lang=\'en\'>Share usage data</em> es el segundo), se borra lo que mandó; si borras un set, se borran sus datos.',
+  'privacy.c7': '<b>Pregunta por un artista, y esa única pregunta sale del teléfono.</b> Al abrir la ficha de una canción, Catchy inicia la búsqueda de <em lang=\'en\'>Insights</em> para que la respuesta esté lista si tocas: el título y el artista de la canción van a nuestro servidor, y el nombre del artista a MusicBrainz, la enciclopedia musical pública, para confirmar que es el correcto. En cualquier set, compartido o privado — eres tú preguntando por un artista, no el set reportándose, y nada más del set va con eso.',
+  'privacy.more': 'La política de privacidad completa →',
+
+  'close.h2': 'Pruébala en la próxima.',
+  'close.p': 'Está en alfa para amigos y familia — la app abre con la frase <em lang=\'en\'>&ldquo;Every set becomes a playlist.&rdquo;</em> y la forma más rápida de que eso sea verdad es usarla y contarnos qué se rompió.',
+
+  'footer.made': 'Hecho con ♥ por Ignacio.',
+  'footer.example': 'Los nombres, los lugares, los títulos, las portadas y los horarios de estas pantallas son datos de ejemplo.',
+  'footer.applang': 'Las pantallas de la app están en inglés: así se ve hoy.',
+
+  'doc.title': 'Catchy — descubre cada canción que sonó',
+  'doc.description': 'Catchy escucha mientras suena la música y va nombrando lo que oye — con honestidad, incluyendo lo que se le escapó — así te llevas el set entero a casa como una playlist que puedes guardar y compartir.',
+};
+
+(() => {
+  const nodes = [...document.querySelectorAll('[data-t]')];
+  const EN = new Map(nodes.map(n => [n, n.innerHTML]));
+  const buttons = [...document.querySelectorAll('.lang')];
+  const applang = document.querySelector('.applang');
+  const meta = document.querySelector('meta[name="description"]');
+  const enTitle = document.title;
+  const enDesc = meta ? meta.content : '';
+
+  function apply(lang) {
+    for (const n of nodes) {
+      const es = ES[n.dataset.t];
+      n.innerHTML = lang === 'es' && es ? es : EN.get(n);
+    }
+    document.title = lang === 'es' ? ES['doc.title'] : enTitle;
+    if (meta) meta.content = lang === 'es' ? ES['doc.description'] : enDesc;
+    if (applang) applang.hidden = lang !== 'es';
+    document.documentElement.lang = lang;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  }
+
+  // A link can name the language, so ibassi.github.io/catchy/?espanol lands a
+  // Spanish reader on Spanish with nothing to click. Aliases because whoever
+  // pastes the link should not have to remember the canonical spelling.
+  const q = new URLSearchParams(location.search);
+  const named = ['lang', 'hl', 'idioma'].map(k => (q.get(k) || '').toLowerCase())
+    .find(v => v === 'es' || v === 'en' || v === 'espanol' || v === 'español' || v === 'english');
+  const flag = ['es', 'espanol', 'español', 'spanish'].some(k => q.has(k)) ? 'es'
+             : ['en', 'english', 'ingles', 'inglés'].some(k => q.has(k)) ? 'en' : null;
+  const fromURL = flag || (named ? (named.startsWith('es') ? 'es' : 'en') : null);
+
+  let saved = null;
+  try { saved = localStorage.getItem('catchy.lang'); } catch {}
+  const auto = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+
+  // A link beats a past visit beats the browser's own setting.
+  const initial = fromURL || (saved === 'en' || saved === 'es' ? saved : auto);
+  apply(initial);
+  // Following a language link IS a choice — make it stick for the next visit.
+  if (fromURL) { try { localStorage.setItem('catchy.lang', fromURL); } catch {} }
+
+  // Only an explicit click is a preference — persisting the auto-detected
+  // value would pin a visitor to whatever locale they happened to arrive with.
+  for (const b of buttons) b.addEventListener('click', () => {
+    apply(b.dataset.lang);
+    try { localStorage.setItem('catchy.lang', b.dataset.lang); } catch {}
+  });
+
+  // The toggle only works with JS, so it only exists with JS.
+  const bar = document.querySelector('.langbar');
+  if (bar) bar.style.display = 'flex';
+})();
+</script>

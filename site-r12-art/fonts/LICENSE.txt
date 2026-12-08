@@ -1,0 +1,7 @@
+The two fonts in this folder are carried by joincatchy.com itself, so a visit loads nothing from a font service.
+
+bricolage-grotesque-latin.woff2: Bricolage Grotesque (latin subset, weights 700 to 800), Copyright 2022 The Bricolage Grotesque Project Authors.
+cormorant-italic-600-latin.woff2: Cormorant Italic SemiBold (latin subset), Copyright 2015 The Cormorant Project Authors.
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Downloaded from Google Fonts on 2026-12-07 on the founder's word (docs/rulings.md, 2026-12-07).
